@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Store</title>
+<style>
+:root{--bg:#faf8f5;--card:#fff;--tx:#1d1b19;--mu:#77716a;--bd:#e6e0d8;--ac:#b4472b}
+@media(prefers-color-scheme:dark){:root{--bg:#171513;--card:#211e1b;--tx:#f2eee9;--mu:#a39b92;--bd:#38332e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,sans-serif}
+header{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+h1{margin:0;font-size:22px}.bn{background:var(--ac);color:#fff;text-align:center;padding:8px 12px;font-size:14px}
+button,input{font:inherit;color:var(--tx)}button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}button.d{background:#a32}
+input{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px;width:100%}
+main{max-width:960px;margin:0 auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}.em{font-size:54px;text-align:center}.mu{color:var(--mu);font-size:14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}td,th{padding:6px;text-align:left;font-size:14px}
+.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px}.modal .card{width:100%;max-width:340px;display:grid;gap:10px}
+h2{margin:16px 0 8px;font-size:18px}label{font-size:13px;color:var(--mu)}
+</style></head><body><div id="app"></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,updatePassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,collection,onSnapshot,setDoc,updateDoc,addDoc,deleteDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyD9ZrSph_iic2AN9F6VHueB8oLvFjKpV8A",authDomain:"mystore-3374c.firebaseapp.com",projectId:"mystore-3374c",storageBucket:"mystore-3374c.firebasestorage.app",messagingSenderId:"924000554763",appId:"1:924000554763:web:6f399d2091141ceff99c0e"});
+const auth=getAuth(app),db=getFirestore(app),$=document.getElementById('app');
+const RE={owner:'owner@mystore.app',admin:'admin@mystore.app',dev:'dev@mystore.app'},RN={owner:'Owner',admin:'Admin',dev:'Developer'};
+let site={name:'My Clothing Store',banner:'',accent:'#b4472b',contact:{}},products=[],PD=[],SD={contact:{}},role=null,view='shop',cart={},msg='',loginFor=null;
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x.startsWith('on'))e[x]=v;else if(x==='class')e.className=v;else e[x]=v}k.flat().forEach(c=>e.append(c instanceof Node?c:document.createTextNode(c??'')));return e};
+const money=n=>'$'+Number(n).toFixed(2);
+function apply(){document.documentElement.style.setProperty('--ac',/^#[0-9a-f]{6}$/i.test(site.accent)?site.accent:'#b4472b');document.title=site.name}
+onSnapshot(doc(db,'site','main'),s=>{if(s.exists()){const d=s.data();site={...site,...d,contact:d.contact||{}}}apply();if(view!=='panel')render()});
+onSnapshot(collection(db,'products'),s=>{products=s.docs.map(d=>({id:d.id,...d.data()}));if(view!=='panel')render()});
+onAuthStateChanged(auth,u=>{role=u?Object.keys(RE).find(k=>RE[k]===u.email)||null:null;if(!role&&view==='panel')view='shop';render()});
+function openPanel(){PD=JSON.parse(JSON.stringify(products));SD=JSON.parse(JSON.stringify(site));SD.contact=SD.contact||{};view='panel';render()}
+function render(){$.replaceChildren();
+ $.append(h('header',{},h('h1',{},site.name),h('div',{class:'row'},
+  view==='shop'?h('button',{class:'g',onclick:()=>{view='cart';render()}},'Cart ('+Object.values(cart).reduce((a,b)=>a+b,0)+')'):h('button',{class:'g',onclick:()=>{view='shop';render()}},'← Shop'),
+  role?h('button',{class:'g',onclick:openPanel},RN[role]+' panel'):null,
+  role?h('button',{class:'g',onclick:async()=>{await signOut(auth);role=null;view='shop';render()}},'Log out'):
+   Object.keys(RN).map(r=>h('button',{class:'g',onclick:()=>{loginFor=r;msg='';render()}},RN[r])))));
+ if(site.banner)$.append(h('div',{class:'bn'},site.banner));
+ const m=h('main');$.append(m);
+ if(view==='shop')shop(m);else if(view==='cart')cartV(m);else panel(m);
+ if(view!=='panel')$.append(foot());
+ if(loginFor){const pw=h('input',{type:'password',placeholder:'Password'});
+  const go=async()=>{try{await signInWithEmailAndPassword(auth,RE[loginFor],pw.value);role=loginFor;loginFor=null;msg='';openPanel()}catch(e){msg='Wrong password';render()}};
+  pw.onkeydown=e=>{if(e.key==='Enter')go()};
+  $.append(h('div',{class:'modal'},h('div',{class:'card'},h('b',{},RN[loginFor]+' login'),pw,h('div',{class:'mu'},msg),h('div',{class:'row'},h('button',{onclick:go},'Log in'),h('button',{class:'g',onclick:()=>{loginFor=null;render()}},'Cancel')))));
+  setTimeout(()=>pw.focus(),0)}}
+function pic(p){return p.img&&p.img.startsWith('data:image/')?h('img',{src:p.img,alt:p.name,style:'width:100%;height:150px;object-fit:cover;border-radius:8px'}):h('div',{class:'em'},p.emoji||'👚')}
+function shop(m){if(!products.length)m.append(h('p',{class:'mu'},'No products yet.'));const g=h('div',{class:'grid'});
+ products.forEach(p=>g.append(h('div',{class:'card'},pic(p),h('b',{},p.name),h('div',{},money(p.price)),h('div',{class:'mu'},p.qty>0?p.qty+' in stock':'Sold out'),
+  h('button',{disabled:p.qty<=(cart[p.id]||0),onclick:()=>{cart[p.id]=(cart[p.id]||0)+1;render()}},'Add to cart'))));m.append(g)}
+function cartV(m){const items=products.filter(p=>cart[p.id]);if(!items.length){m.append(h('p',{class:'mu'},msg||'Your cart is empty.'));return}
+ let t=0;const tb=h('table');items.forEach(p=>{t+=p.price*cart[p.id];tb.append(h('tr',{},h('td',{},p.name),h('td',{},'×'+cart[p.id]),h('td',{},money(p.price*cart[p.id])),h('td',{},h('button',{class:'g',onclick:()=>{delete cart[p.id];render()}},'Remove'))))});
+ m.append(h('div',{class:'tw'},tb),h('h2',{},'Total: '+money(t)),h('button',{onclick:()=>{cart={};msg='Thanks! Order placed (demo, no payment taken).';render()}},'Checkout'))}
+function foot(){const c=site.contact||{};const f=h('footer',{class:'card',style:'max-width:960px;margin:24px auto;display:grid;gap:4px'});let any=false;
+ const add=(l,v,link)=>{if(!v)return;any=true;f.append(h('div',{},h('b',{},l+': '),link?h('a',{href:link,style:'color:var(--ac)'},v):v))};
+ add('Email',c.email,/^[^\s@<>"']+@[^\s@<>"']+$/.test(c.email||'')?'mailto:'+c.email:null);
+ add('Phone',c.phone,/^[+\d\s()-]+$/.test(c.phone||'')?'tel:'+c.phone.replace(/\s/g,''):null);add('Address',c.address);add('Hours',c.hours);
+ if(any)f.prepend(h('h2',{style:'margin:0 0 4px'},'Contact us'));return any?f:h('div')}
+function inp(o,k,type='text',step){const a={type,value:o[k]??''};if(step)a.step=step;const i=h('input',a);i.oninput=()=>{o[k]=type==='number'?parseFloat(i.value)||0:i.value};return i}
+async function toData(f){const b=await createImageBitmap(f),w=Math.min(360,b.width),c=document.createElement('canvas');c.width=w;c.height=Math.round(b.height*w/b.width);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}
+function panel(m){if(!role){view='shop';return render()}
+ const own=role==='owner',ad=role==='admin',st=h('span',{class:'mu'});
+ const say=t=>{st.textContent=' '+t};
+ m.append(h('h2',{},RN[role]+' panel'),st);
+ if(own||role==='dev'){
+  if(own)m.append(h('label',{},'Website name'),inp(SD,'name'));
+  m.append(h('label',{},'Banner text'),inp(SD,'banner'),h('label',{},'Accent colour'),inp(SD,'accent','color'));
+  if(own){SD.contact=SD.contact||{};m.append(h('h2',{},'Contact info (shown to all customers)'));
+   [['email','Email'],['phone','Phone'],['address','Address'],['hours','Opening hours']].forEach(([k,l])=>m.append(h('label',{},l),inp(SD.contact,k)))}
+  m.append(h('p',{},h('button',{onclick:async()=>{try{
+   if(own)await setDoc(doc(db,'site','main'),{name:SD.name,banner:SD.banner||'',accent:SD.accent,contact:SD.contact||{}},{merge:true});
+   else await updateDoc(doc(db,'site','main'),{banner:SD.banner||'',accent:SD.accent});say('Saved ✓')}catch(e){say(own?'Failed: '+e.code:'Failed (the Owner must save site settings once first)')}}},'Save site settings')))}
+ if(own||ad){m.append(h('h2',{},'Products'));
+  const tb=h('table',{},h('tr',{},['Emoji','Photo','Name','Price','Qty',''].map(x=>h('th',{},x))));
+  PD.forEach((p,i)=>{const ps=h('span',{class:'mu'},p.img?'Photo set':'');
+   const fi=h('input',{type:'file',accept:'image/*'});fi.onchange=async()=>{if(!fi.files[0])return;ps.textContent='Working…';try{p.img=await toData(fi.files[0]);ps.textContent='Added ✓ press Save'}catch(e){ps.textContent='Failed'}};
+   tb.append(h('tr',{},h('td',{},inp(p,'emoji')),h('td',{},own?h('div',{},fi,ps):'—'),h('td',{},inp(p,'name')),h('td',{},inp(p,'price','number','0.01')),h('td',{},inp(p,'qty','number','1')),
+    h('td',{class:'row'},h('button',{onclick:async()=>{try{await setDoc(doc(db,'products',p.id),{name:p.name||'',price:p.price||0,qty:p.qty||0,emoji:p.emoji||'',img:p.img||''});say('Saved ✓')}catch(e){say('Failed: '+e.code)}}},'Save'),
+     h('button',{class:'d',onclick:async()=>{try{await deleteDoc(doc(db,'products',p.id));PD.splice(i,1);render()}catch(e){say('Failed: '+e.code)}}},'Delete'))))});
+  m.append(h('div',{class:'tw'},tb),h('p',{class:'row'},h('button',{class:'g',onclick:async()=>{try{const n={name:'New item',price:10,qty:10,emoji:'👚',img:''};const r=await addDoc(collection(db,'products'),n);PD.push({id:r.id,...n});render()}catch(e){say('Failed: '+e.code)}}},'+ Add product'),
+   own&&!PD.length?h('button',{class:'g',onclick:async()=>{try{for(const n of[['Classic Tee',19.99,40,'👕'],['Slim Jeans',49.9,25,'👖'],['Wool Sweater',64,12,'🧶'],['Summer Dress',39.5,18,'👗'],['Rain Jacket',79,9,'🧥'],['Sneakers',59,30,'👟']]){const o={name:n[0],price:n[1],qty:n[2],emoji:n[3],img:''};const r=await addDoc(collection(db,'products'),o);PD.push({id:r.id,...o})}render()}catch(e){say('Failed: '+e.code)}}},'Add sample products'):null))}
+ const np=h('input',{type:'password',placeholder:'New password (6+ characters)'});
+ m.append(h('h2',{},'Change my password'),np,h('p',{},h('button',{onclick:async()=>{try{await updatePassword(auth.currentUser,np.value);np.value='';say('Password changed ✓')}catch(e){say(e.code==='auth/requires-recent-login'?'Log out, log in again, then retry':'Failed: '+e.code)}}},'Change password')))}
+</script></body></html>
