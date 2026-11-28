@@ -1,52 +1,39 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Store</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root,[data-theme=classic]{--bg:#faf8f5;--card:#fff;--tx:#1d1b19;--mu:#77716a;--bd:#e6e0d8;--h1:#f3e9df;--h2:#e8d5c4;--ac:#b4472b}
-[data-theme=noir]{--bg:#0e0e0f;--card:#18181a;--tx:#f4f1ea;--mu:#a29d92;--bd:#2c2c2f;--h1:#18181a;--h2:#2a2418}
-[data-theme=blush]{--bg:#fff7f7;--card:#fff;--tx:#3a2a2e;--mu:#8d7479;--bd:#f1dcdf;--h1:#fde9ec;--h2:#f8d3da}
-[data-theme=forest]{--bg:#f4f6f1;--card:#fff;--tx:#1d2a20;--mu:#6a7a6d;--bd:#dbe3d6;--h1:#e3ebdc;--h2:#c9d9c1}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif}
-.serif,h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
-header{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--bd);flex-wrap:wrap}
-h1{margin:0;font-size:28px;cursor:pointer;letter-spacing:.5px}h2{font-size:28px;margin:0 0 12px}
-.bn{background:var(--ac);color:#fff;overflow:hidden;font-size:13px;padding:7px 0;letter-spacing:.4px}.mq{display:flex;width:max-content;animation:mq 30s linear infinite}.mq span{white-space:pre}@keyframes mq{to{transform:translateX(-50%)}}
-button,input,textarea,select{font:inherit;color:var(--tx)}
-button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;transition:transform .2s,opacity .2s}button:hover{transform:translateY(-1px);opacity:.92}button:disabled{opacity:.4;cursor:default}
-button.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}button.d{background:#a32}
-input,textarea,select{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px;width:100%}
-main{max-width:1040px;margin:0 auto;padding:16px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.hero{position:relative;border-radius:22px;overflow:hidden;height:clamp(320px,60vh,500px);background:var(--h1)}
-.sl{position:absolute;inset:0;opacity:0;transition:opacity .9s;background:linear-gradient(120deg,var(--h1),var(--h2));background-size:cover;background-position:center;display:flex;align-items:center;padding:0 7%;pointer-events:none}
-.sl.on{opacity:1;pointer-events:auto}.sc{max-width:540px}.sl.im .sc{color:#fff}.sl:not(.im) .sc p{color:var(--mu)}
-.sc h2{font-size:clamp(36px,8vw,64px);line-height:1.05;margin:0 0 10px}.sc p{margin:0 0 20px;font-size:17px}.sc button{padding:12px 28px;font-size:16px}
-.sl.on .sc>*{animation:up .8s both}.sl.on .sc p{animation-delay:.12s}.sl.on .sc button{animation-delay:.24s}
-.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}.dt{width:8px;height:8px;padding:0;border-radius:99px;background:#fff9;transition:width .3s}.dt.on{width:26px;background:var(--ac)}
-@keyframes up{from{opacity:0;transform:translateY(24px)}}@keyframes slide{from{transform:translateX(100%)}}@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.94)}}@keyframes sh{to{background-position:-200% 0}}
-.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0;text-align:center;font-size:14px;color:var(--mu)}.perks div{padding:12px;border:1px solid var(--bd);border-radius:12px}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
-html[data-anim=off] *{animation:none!important;transition:none!important}html[data-anim=off] .rv{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-.tiles{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.tile{flex:0 0 120px;text-align:center;cursor:pointer}
-.ti{height:120px;border-radius:50%;overflow:hidden;background:var(--h1);display:flex;align-items:center;justify-content:center;font-size:44px;margin-bottom:6px;transition:transform .3s;border:2px solid transparent}.tile:hover .ti{transform:scale(1.06);border-color:var(--ac)}.ti img{width:100%;height:100%;object-fit:cover}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}
-.pc{cursor:pointer;transition:transform .3s,box-shadow .3s,opacity .7s}.pc:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0002}.pw{position:relative}
-.pimg{position:relative;overflow:hidden;border-radius:12px;height:240px;background:var(--h1);display:flex;align-items:center;justify-content:center;font-size:70px}.pimg.big{height:320px}.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.pc:hover .pimg img{transform:scale(1.07)}
-.bd2{position:absolute;top:8px;left:8px;background:var(--ac);color:#fff;font-size:11px;padding:3px 9px;border-radius:99px}
-.hrt{position:absolute;top:8px;right:8px;width:34px;height:34px;padding:0;border-radius:50%;background:#fff;color:#c33;font-size:18px;box-shadow:0 3px 10px #0003}
-.mu{color:var(--mu);font-size:14px}.pr{font-weight:500;margin:2px 0}.lk{color:var(--ac);text-decoration:underline;font-size:14px}
-.chip{background:transparent;color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:6px 14px;white-space:nowrap}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0;margin-bottom:8px;scrollbar-width:none}
-.ov{position:fixed;inset:0;background:#0009;z-index:40;display:flex;justify-content:flex-end;align-items:center;animation:fade .25s}.ov.c{justify-content:center;padding:14px}
-.dr{width:min(440px,100%);height:100%;background:var(--bg);overflow:auto;padding:16px;animation:slide .3s}.mb{width:100%;max-width:440px;max-height:92vh;overflow:auto;display:grid;gap:10px;animation:pop .3s}
-.fld{display:grid;gap:3px;margin:6px 0}label{font-size:13px;color:var(--mu)}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-section{margin:34px 0}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:60;animation:up .3s}
-.sk{height:300px;border-radius:14px;background:linear-gradient(90deg,var(--h1),var(--card),var(--h1));background-size:200% 100%;animation:sh 1.4s infinite}
-.th{width:56px;height:56px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer}.th.on{border-color:var(--ac)}
-.stp{display:flex;gap:4px}.stp span{flex:1;text-align:center;font-size:11px;padding:6px 2px;border-radius:8px;background:var(--h1);color:var(--mu)}.stp span.on{background:var(--ac);color:#fff}
-details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;font-weight:500}
-.wa{position:fixed;right:14px;bottom:14px;z-index:30;background:#25d366;color:#fff;border-radius:99px;padding:12px 18px;text-decoration:none;font-weight:500;box-shadow:0 8px 20px #0003}
-footer{border-top:1px solid var(--bd);padding:30px 16px;color:var(--mu);font-size:14px;margin-top:40px}footer a{color:var(--ac)}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;max-width:1040px;margin:0 auto}
+:root{--bg:#fbfaf7;--tx:#141720;--mu:#6b6f7a;--ln:#dedfe3;--sf:#efefea;--ac:#243b6b}
+[data-theme=noir]{--bg:#0f1115;--tx:#f3f1ec;--mu:#9a9ca4;--ln:#2a2d35;--sf:#191c22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3,.dp{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;letter-spacing:-.01em;margin:0}h2{font-size:30px;margin-bottom:14px}h3{font-size:20px}
+a{color:var(--ac)}button,input,textarea,select{font:inherit;color:var(--tx)}
+button{background:var(--ac);color:#fff;border:0;border-radius:3px;padding:10px 18px;cursor:pointer}button:disabled{opacity:.4}
+button.g{background:none;color:var(--tx);border:1px solid var(--ln)}button.d{background:#a32}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input,textarea,select{background:var(--bg);border:1px solid var(--ln);border-radius:3px;padding:10px;width:100%}
+.mq{background:var(--tx);color:var(--bg);overflow:hidden;font-size:13px;padding:7px 0}.mqi{display:flex;width:max-content;animation:mq 40s linear infinite}.mqi span{white-space:pre}@keyframes mq{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;flex-wrap:wrap}
+.logo{font-family:"Bodoni Moda",serif;font-size:30px;cursor:pointer;line-height:1}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+main{max-width:1100px;margin:0 auto;padding:0 18px}section{margin:56px 0}
+.hero{position:relative;height:clamp(380px,72vh,620px);background:var(--sf);margin:0 -18px;overflow:hidden}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity .8s;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:0 18px 64px;pointer-events:none}.sl.on{opacity:1;pointer-events:auto}
+.sl.im{color:#fff}.sc{max-width:620px;margin:0 auto 0 max(0px,calc((100vw - 1100px)/2))}.sc h1{font-size:clamp(40px,10vw,84px);line-height:1;margin-bottom:12px}.sc p{margin:0 0 20px;font-size:18px;max-width:440px}.sl:not(.im) p{color:var(--mu)}
+.dots{position:absolute;bottom:20px;left:18px;display:flex;gap:6px}.dt{width:22px;height:3px;padding:0;border-radius:0;background:#8888}.dt.on{background:var(--ac)}
+.perks{display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:center;padding:18px 0;border-bottom:1px solid var(--ln);color:var(--mu);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.tile{position:relative;aspect-ratio:1;background:var(--sf);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:54px;overflow:hidden}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tile b{position:absolute;left:10px;bottom:8px;font-size:15px;font-family:"Bodoni Moda",serif;background:var(--bg);padding:2px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 16px}.pc{cursor:pointer}.pw{position:relative;aspect-ratio:4/5;background:var(--sf);display:flex;align-items:center;justify-content:center;font-size:72px;overflow:hidden}.pw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pw img.b{opacity:0;transition:opacity .4s}.pc:hover .pw img.b{opacity:1}
+.bd{position:absolute;top:8px;left:8px;background:var(--bg);color:var(--tx);font-size:12px;padding:2px 9px}.hrt{position:absolute;top:6px;right:6px;width:36px;height:36px;padding:0;border-radius:50%;background:var(--bg);color:#c33;font-size:18px}
+.pn{margin-top:8px}.mu{color:var(--mu);font-size:14px}.chip{background:none;color:var(--tx);border:1px solid var(--ln);border-radius:99px;padding:6px 14px;white-space:nowrap}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0;scrollbar-width:none}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ov{position:fixed;inset:0;background:#0009;z-index:40;display:flex;justify-content:flex-end;align-items:center;animation:fd .2s}.ov.c{justify-content:center;padding:14px}
+.dr{width:min(450px,100%);height:100%;background:var(--bg);overflow:auto;padding:18px;animation:sd .3s}.mb{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:var(--bg);padding:18px;display:grid;gap:10px}
+@keyframes fd{from{opacity:0}}@keyframes sd{from{transform:translateX(100%)}}
+.fld{display:grid;gap:3px;margin:6px 0}label{font-size:13px;color:var(--mu)}.cd{border:1px solid var(--ln);padding:12px;margin:10px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;z-index:60}
+.th{width:54px;height:54px;object-fit:cover;border:2px solid transparent;cursor:pointer}.th.on{border-color:var(--ac)}
+.stp{display:flex;gap:4px}.stp span{flex:1;text-align:center;font-size:11px;padding:6px 2px;background:var(--sf);color:var(--mu)}.stp span.on{background:var(--ac);color:#fff}
+.wa{position:fixed;right:14px;bottom:14px;z-index:30;background:#25d366;color:#fff;border-radius:99px;padding:11px 18px;text-decoration:none}
+footer{border-top:1px solid var(--ln);margin-top:60px;padding:34px 18px;color:var(--mu);font-size:14px}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+.sk{aspect-ratio:4/5;background:linear-gradient(90deg,var(--sf),var(--bg),var(--sf));background-size:200% 100%;animation:sh 1.4s infinite}@keyframes sh{to{background-position:-200% 0}}
+html[data-anim=off] *{animation:none!important;transition:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="app"></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -56,163 +43,146 @@ const app=initializeApp({apiKey:"AIzaSyD9ZrSph_iic2AN9F6VHueB8oLvFjKpV8A",authDo
 const auth=getAuth(app),db=getFirestore(app),$=document.getElementById('app');
 const RE={owner:'owner@mystore.app',admin:'admin@mystore.app',dev:'dev@mystore.app'},RN={owner:'Owner',admin:'Admin',dev:'Developer'};
 const ST={new:'Placed',confirmed:'Confirmed',shipped:'Shipped',done:'Delivered',cancelled:'Cancelled'};
-const DEF={name:'My Clothing Store',banner:'Free delivery over ৳5000 | New arrivals every week | Easy 7-day returns',accent:'#b4472b',theme:'classic',anim:'on',cur:'৳',shipFee:'100',freeOver:'5000',couponCode:'',couponPct:'10',
-s1t:'Dress the way you feel',s1s:'Premium pieces, made to last.',s1b:'Shop now',s1i:'',s2t:'New arrivals',s2s:'Fresh styles added every week.',s2b:'Explore',s2i:'',s3t:'',s3s:'',s3b:'Shop sale',s3i:'',
-perk1:'Free delivery over ৳5000',perk2:'Easy 7-day returns',perk3:'Quality you can feel',aboutTitle:'Our story',about:'We make clothing that fits well, feels great and lasts. Every piece is chosen with care.',shipTitle:'Shipping & returns',shipping:'Orders ship within 2 business days. Returns accepted within 7 days if unworn.',
-sizeGuide:'S: chest 36 in\nM: chest 38 in\nL: chest 40 in\nXL: chest 42 in',faq:'How long is delivery? | 2-4 days inside Dhaka, 3-6 days outside.\nCan I return an item? | Yes, within 7 days if it is unworn.\nHow do I pay? | Pay with bKash, Nagad, Rocket or cash on delivery.',
-rev:'Great quality and fast delivery! | Nusrat\nPerfect fit and lovely fabric. | Rafi\nWill order again. | Ayesha',footer:'Thank you for shopping with us.',
+const DEF={name:'My Clothing Store',banner:'Free delivery over ৳5000 | New arrivals every week | Easy 7-day returns',accent:'#243b6b',theme:'light',anim:'on',cur:'৳',shipFee:'100',freeOver:'5000',couponCode:'',couponPct:'10',
+s1t:'Cloth made to be lived in',s1s:'Premium pieces, cut well and built to last.',s1b:'Shop the collection',s1i:'',s2t:'New arrivals',s2s:'Fresh styles added every week.',s2b:'See what is new',s2i:'',s3t:'',s3s:'',s3b:'Shop sale',s3i:'',
+perk1:'Free delivery over ৳5000',perk2:'Easy 7-day returns',perk3:'Pay with bKash, Nagad or cash',aboutTitle:'About us',about:'We choose every piece with care, so it fits well, feels good and lasts.',shipTitle:'Delivery & returns',shipping:'Orders ship within 2 business days. Returns accepted within 7 days if unworn.',footer:'Thank you for shopping with us.',
 payCod:'on',bkashNum:'',nagadNum:'',rocketNum:'',upayNum:'',bankInfo:'',payNote:'Send the exact total, then enter your number and Transaction ID below. We confirm your order after checking the payment.'};
 const KEYS=Object.keys(DEF);
 const LS={g:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let site={...DEF,contact:{}},products=[],loaded=false,PD=[],SD={},role=null,view='shop',cart=[],loginFor=null,lmsg='',cat='All',q='',sort='new',wishOnly=false,pm=null,cartOpen=false,trackOpen=false,done=null,coupon='',si=0,tm=null,ptab='orders',ofl='new',oq='',ODATA=null,OERR='',SUBS=null;
+let site={...DEF,contact:{}},products=[],loaded=false,PD=[],SD={},role=null,view='shop',cart=[],loginFor=null,lmsg='',cat='All',q='',sort='new',wishOnly=false,pm=null,cartOpen=false,trackOpen=false,done=null,coupon='',si=0,tm=null,ptab='orders',ofl='new',oq='',OD=null,OERR='';
 let wish=LS.g('wl',[]),mine=LS.g('mo',[]),form={...LS.g('cu',{name:'',phone:'',address:''}),note:''},pay={m:'',num:'',trx:''};
 const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x.startsWith('on'))e[x]=v;else if(x==='class')e.className=v;else e[x]=v}k.flat().forEach(c=>e.append(c instanceof Node?c:document.createTextNode(c??'')));return e};
 const money=n=>{const v=Number(n||0);return(site.cur||'৳')+(Number.isInteger(v)?v:v.toFixed(2))};
 const toast=t=>{const d=h('div',{class:'toast'},t);document.body.append(d);setTimeout(()=>d.remove(),2400)};
-const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
 const sizesOf=p=>String(p.sizes||'').split(',').map(s=>s.trim()).filter(Boolean);
 const qtyOf=id=>cart.filter(c=>c.id===id).reduce((a,c)=>a+c.qty,0);
 const vimg=x=>x&&String(x).startsWith('data:image/');
 const go=id=>{const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth'})};
 const METHODS=()=>{const L=[];if(site.payCod!=='off')L.push(['cod','Cash on delivery','']);[['bkash','bKash','bkashNum'],['nagad','Nagad','nagadNum'],['rocket','Rocket','rocketNum'],['upay','Upay','upayNum']].forEach(([k,l,f])=>{if(String(site[f]||'').trim())L.push([k,l,f])});if(String(site.bankInfo||'').trim())L.push(['bank','Bank transfer','bankInfo']);return L};
 const itx=o=>(o.items||[]).map(i=>i.name+(i.size?' ('+i.size+')':'')+' ×'+i.qty).join(', ');
-function apply(){const r=document.documentElement;r.dataset.theme=site.theme||'classic';r.dataset.anim=site.anim==='off'?'off':'on';r.style.setProperty('--ac',/^#[0-9a-f]{6}$/i.test(site.accent)?site.accent:'#b4472b');document.title=site.name}
-function reveal(){const els=[...$.querySelectorAll('.rv:not(.in)')];if(site.anim==='off'||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});els.forEach(e=>io.observe(e))}
+function apply(){const r=document.documentElement;r.dataset.theme=site.theme==='noir'?'noir':'light';r.dataset.anim=site.anim==='off'?'off':'on';r.style.setProperty('--ac',/^#[0-9a-f]{6}$/i.test(site.accent)?site.accent:'#243b6b');document.title=site.name}
 onSnapshot(doc(db,'site','main'),s=>{site={...DEF,...(s.exists()?s.data():{})};site.contact=site.contact||{};apply();if(view!=='panel')render()});
 onSnapshot(collection(db,'products'),s=>{products=s.docs.map(d=>({id:d.id,...d.data()}));loaded=true;if(view!=='panel')render()});
 onAuthStateChanged(auth,u=>{role=u?Object.keys(RE).find(k=>RE[k]===u.email)||null:null;if(!role&&view==='panel')view='shop';render()});
 function tw(id){wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];LS.s('wl',wish);const e=document.getElementById('wc');if(e)e.textContent=wish.length}
-function openPanel(){PD=JSON.parse(JSON.stringify(products));SD=JSON.parse(JSON.stringify(site));SD.contact={...(site.contact||{})};ODATA=null;SUBS=null;view='panel';ptab=role==='dev'?'design':'orders';render()}
+function openPanel(){PD=JSON.parse(JSON.stringify(products));SD=JSON.parse(JSON.stringify(site));SD.contact={...(site.contact||{})};OD=null;view='panel';ptab=role==='dev'?'design':'orders';render()}
 function render(){clearInterval(tm);const y=scrollY;$.replaceChildren();
- $.append(h('header',{},h('h1',{onclick:()=>{view='shop';render();scrollTo(0,0)}},site.name),h('div',{class:'row'},
+ const bt=String(site.banner||'').split('|').map(s=>s.trim()).filter(Boolean).join('   ✦   ');
+ if(bt){const sg=(bt+'   ✦   ').repeat(4);$.append(h('div',{class:'mq'},h('div',{class:'mqi'},h('span',{},sg),h('span',{},sg))))}
+ $.append(h('header',{},h('div',{class:'logo',onclick:()=>{view='shop';render();scrollTo(0,0)}},site.name),h('div',{class:'row'},
   h('button',{class:'g',onclick:()=>{trackOpen=true;render()}},'Track order'),
   h('button',{class:'g',onclick:()=>{view='shop';wishOnly=!wishOnly;render();go('col')}},'♡ ',h('span',{id:'wc'},String(wish.length))),
   h('button',{onclick:()=>{cartOpen=true;done=null;render()}},'Cart ('+cart.reduce((a,c)=>a+c.qty,0)+')'),
   role&&view==='shop'?h('button',{class:'g',onclick:openPanel},RN[role]+' panel'):null,
   role&&view==='panel'?h('button',{class:'g',onclick:()=>{view='shop';render()}},'← Store'):null,
   role?h('button',{class:'g',onclick:async()=>{await signOut(auth);role=null;view='shop';render()}},'Log out'):null)));
- const bt=String(site.banner||'').split('|').map(s=>s.trim()).filter(Boolean).join('  ✦  ');
- if(bt){const sg=(bt+'  ✦  ').repeat(3);$.append(h('div',{class:'bn'},h('div',{class:'mq'},h('span',{},sg),h('span',{},sg))))}
  const m=h('main');$.append(m);if(view==='shop')shop(m);else panel(m);
  if(view==='shop')$.append(foot());
  const wa=String((site.contact||{}).whatsapp||'').replace(/\D/g,'');if(wa&&view==='shop')$.append(h('a',{class:'wa',href:'https://wa.me/'+wa,target:'_blank',rel:'noopener'},'Chat'));
- if(pm)$.append(modal());if(cartOpen)$.append(drawer());if(trackOpen)$.append(trackModal());if(loginFor)$.append(loginModal());reveal();scrollTo(0,y)}
+ if(pm)$.append(modal());if(cartOpen)$.append(drawer());if(trackOpen)$.append(trackModal());if(loginFor)$.append(loginModal());scrollTo(0,y)}
 const im0=p=>vimg(p.img)?h('img',{src:p.img,alt:p.name||''}):p.emoji||'👚';
-function pic(p){const b=h('div',{class:'pimg'},im0(p));
- if(p.qty<=0)b.append(h('span',{class:'bd2'},'Sold out'));else if(p.old>p.price)b.append(h('span',{class:'bd2'},'SALE'));else if(p.badge)b.append(h('span',{class:'bd2'},p.badge));else if(p.qty<=5)b.append(h('span',{class:'bd2'},'Only '+p.qty+' left'));return b}
-const price=p=>h('div',{class:'pr'},money(p.price),p.old>p.price?h('s',{class:'mu'},'  '+money(p.old)):'');
-function card(p){const w=h('button',{class:'hrt',onclick:e=>{e.stopPropagation();tw(p.id);w.textContent=wish.includes(p.id)?'♥':'♡'}},wish.includes(p.id)?'♥':'♡');
- return h('div',{class:'card pc rv',onclick:()=>{pm={p,size:'',i:0};render()}},h('div',{class:'pw'},pic(p),w),h('b',{},p.name),price(p))}
+function card(p){const w=h('button',{class:'hrt','aria-label':'Wishlist',onclick:e=>{e.stopPropagation();tw(p.id);w.textContent=wish.includes(p.id)?'♥':'♡'}},wish.includes(p.id)?'♥':'♡');
+ const b=h('div',{class:'pw'},im0(p),vimg(p.img2)?h('img',{class:'b',src:p.img2,alt:''}):null,w);
+ const t=p.qty<=0?'Sold out':p.old>p.price?'Sale':p.badge||(p.qty<=5?'Only '+p.qty+' left':'');if(t)b.append(h('span',{class:'bd'},t));
+ return h('div',{class:'pc',onclick:()=>{pm={p,size:'',i:0};render()}},b,h('div',{class:'pn'},h('div',{},p.name),h('div',{class:'mu'},money(p.price),p.old>p.price?h('s',{},'  '+money(p.old)):'')))}
 function shop(m){
  const sl=[1,2,3].filter(i=>site['s'+i+'t']);
- if(sl.length){const hero=h('div',{class:'hero'});if(si>=sl.length)si=0;
-  sl.forEach((i,k)=>{const im=site['s'+i+'i'],ok=vimg(im);hero.append(h('div',{class:'sl'+(k===si?' on':'')+(ok?' im':''),style:ok?'background-image:linear-gradient(#0003,#0007),url("'+im+'")':''},h('div',{class:'sc'},h('h2',{},site['s'+i+'t']),h('p',{},site['s'+i+'s']||''),h('button',{onclick:()=>go('col')},site['s'+i+'b']||'Shop now'))))});
-  if(sl.length>1){hero.append(h('div',{class:'dots'},sl.map((x,k)=>h('button',{class:'dt'+(k===si?' on':''),onclick:()=>{si=k;hero.querySelectorAll('.sl').forEach((e,j)=>e.classList.toggle('on',j===k));hero.querySelectorAll('.dt').forEach((e,j)=>e.classList.toggle('on',j===k))}}))));
-   if(site.anim!=='off')tm=setInterval(()=>{si=(si+1)%sl.length;hero.querySelectorAll('.sl').forEach((e,j)=>e.classList.toggle('on',j===si));hero.querySelectorAll('.dt').forEach((e,j)=>e.classList.toggle('on',j===si))},5500)}
+ if(sl.length){if(si>=sl.length)si=0;const hero=h('div',{class:'hero'});
+  sl.forEach((i,k)=>{const im=site['s'+i+'i'],ok=vimg(im);hero.append(h('div',{class:'sl'+(k===si?' on':'')+(ok?' im':''),style:ok?'background-image:linear-gradient(#0000,#0008),url("'+im+'")':''},h('div',{class:'sc'},h('h1',{},site['s'+i+'t']),h('p',{},site['s'+i+'s']||''),h('button',{onclick:()=>go('col')},site['s'+i+'b']||'Shop now'))))});
+  const set=n=>{si=n;hero.querySelectorAll('.sl').forEach((e,j)=>e.classList.toggle('on',j===n));hero.querySelectorAll('.dt').forEach((e,j)=>e.classList.toggle('on',j===n))};
+  if(sl.length>1){hero.append(h('div',{class:'dots'},sl.map((x,k)=>h('button',{class:'dt'+(k===si?' on':''),'aria-label':'Slide '+(k+1),onclick:()=>set(k)}))));if(site.anim!=='off')tm=setInterval(()=>set((si+1)%sl.length),6000)}
   m.append(hero)}
- m.append(h('div',{class:'perks'},[site.perk1,site.perk2,site.perk3].map(t=>t?h('div',{class:'rv'},t):null)));
+ m.append(h('div',{class:'perks'},[site.perk1,site.perk2,site.perk3].filter(Boolean).map(t=>h('span',{},t))));
  const cats=[...new Set(products.map(p=>(p.cat||'').trim()).filter(Boolean))];
- if(cats.length)m.append(h('section',{class:'rv'},h('h2',{},'Shop by category'),h('div',{class:'tiles'},cats.map(c=>{const p=products.find(x=>(x.cat||'').trim()===c);return h('div',{class:'tile',onclick:()=>{cat=c;wishOnly=false;render();go('col')}},h('div',{class:'ti'},im0(p)),h('b',{},c))}))));
+ if(cats.length)m.append(h('section',{},h('h2',{},'Shop by category'),h('div',{class:'tiles'},cats.map(c=>{const p=products.find(x=>(x.cat||'').trim()===c);return h('div',{class:'tile',onclick:()=>{cat=c;wishOnly=false;render();go('col')}},im0(p),h('b',{},c))}))));
  const ft=products.filter(p=>p.feat==='yes').slice(0,8);
- if(ft.length)m.append(h('section',{},h('h2',{},'Featured'),h('div',{class:'grid'},ft.map(p=>card(p)))));
- const col=h('section',{id:'col'},h('h2',{},wishOnly?'Your wishlist':'Collection'));
+ if(ft.length)m.append(h('section',{},h('h2',{},'Featured'),h('div',{class:'grid'},ft.map(card))));
+ const col=h('section',{id:'col'},h('h2',{},wishOnly?'Your wishlist':'The collection'));
  const chips=h('div',{class:'tabs'}),grid=h('div',{class:'grid'});
  const dc=()=>{chips.replaceChildren();['All',...cats].forEach(c=>chips.append(h('button',{class:'chip'+(c===cat?' on':''),onclick:()=>{cat=c;dc();dg()}},c)))};
  const dg=()=>{grid.replaceChildren();if(!loaded){for(let i=0;i<4;i++)grid.append(h('div',{class:'sk'}));return}
   let L=products.filter(p=>(cat==='All'||(p.cat||'').trim()===cat)&&(!wishOnly||wish.includes(p.id))&&(!q||(p.name+' '+(p.cat||'')).toLowerCase().includes(q.toLowerCase())));
   L=[...L].sort(sort==='lo'?(a,b)=>a.price-b.price:sort==='hi'?(a,b)=>b.price-a.price:(a,b)=>(b.created||0)-(a.created||0));
-  if(!L.length)grid.append(h('p',{class:'mu'},wishOnly?'Your wishlist is empty.':'No products found.'));L.forEach(p=>grid.append(card(p)));reveal()};
- const s1=h('input',{placeholder:'Search clothes…',value:q});s1.oninput=()=>{q=s1.value;dg()};
+  if(!L.length)grid.append(h('p',{class:'mu'},wishOnly?'Nothing saved yet. Tap ♡ on a product to save it.':'No products found. Try another search.'));L.forEach(p=>grid.append(card(p)))};
+ const s1=h('input',{placeholder:'Search clothes',value:q});s1.oninput=()=>{q=s1.value;dg()};
  const so=h('select',{},[['new','Newest'],['lo','Price: low to high'],['hi','Price: high to low']].map(([v,l])=>h('option',{value:v},l)));so.value=sort;so.onchange=()=>{sort=so.value;dg()};
- dc();dg();col.append(chips,h('div',{class:'two'},s1,so),h('div',{style:'height:12px'}),grid);m.append(col);
- const rv=lines(site.rev).map(l=>l.split('|').map(s=>s.trim()));
- if(rv.length)m.append(h('section',{class:'rv'},h('h2',{},'What customers say'),h('div',{class:'grid'},rv.map(t=>h('div',{class:'card'},h('div',{style:'color:#e0a526'},'★★★★★'),h('p',{},'“'+t[0]+'”'),h('b',{},t[1]||''))))));
- if(site.about)m.append(h('section',{class:'rv'},h('h2',{},site.aboutTitle),h('p',{class:'mu',style:'font-size:16px;white-space:pre-wrap'},site.about)));
- if(site.shipping)m.append(h('section',{class:'rv'},h('h2',{},site.shipTitle),h('p',{class:'mu',style:'font-size:16px;white-space:pre-wrap'},site.shipping)));
- const fq=lines(site.faq);
- if(fq.length)m.append(h('section',{class:'rv'},h('h2',{},'Questions'),fq.map(l=>{const t=l.split('|');return h('details',{},h('summary',{},t[0].trim()),h('p',{class:'mu'},(t[1]||'').trim()))})));
- const em=h('input',{type:'email',placeholder:'Your email',style:'max-width:280px'});
- m.append(h('section',{class:'rv card',style:'text-align:center'},h('h2',{},'Join our list'),h('p',{class:'mu'},'Be first to hear about new arrivals and offers.'),h('div',{class:'row',style:'justify-content:center'},em,h('button',{onclick:async()=>{const v=em.value.trim();if(!/^[^\s@<>"']+@[^\s@<>"']+$/.test(v)){toast('Enter a valid email');return}try{await addDoc(collection(db,'subs'),{email:v.slice(0,100),created:Date.now()});em.value='';toast('Thank you for subscribing!')}catch(e){toast('Could not subscribe')}}},'Subscribe'))))}
+ dc();dg();col.append(chips,h('div',{class:'two'},s1,so),h('div',{style:'height:18px'}),grid);m.append(col);
+ if(site.about)m.append(h('section',{style:'max-width:620px'},h('h2',{},site.aboutTitle),h('p',{class:'mu',style:'font-size:17px;white-space:pre-wrap'},site.about)));
+ if(site.shipping)m.append(h('section',{style:'max-width:620px'},h('h2',{},site.shipTitle),h('p',{class:'mu',style:'font-size:17px;white-space:pre-wrap'},site.shipping)))}
 function modal(){const p=pm.p,ss=sizesOf(p),ims=[p.img,p.img2,p.img3].filter(vimg),i=Math.min(pm.i||0,Math.max(0,ims.length-1));
- const box=h('div',{class:'card mb'},h('div',{class:'pimg big'},ims.length?h('img',{src:ims[i],alt:p.name}):p.emoji||'👚'));
- if(ims.length>1)box.append(h('div',{class:'row'},ims.map((x,k)=>h('img',{src:x,class:'th'+(k===i?' on':''),onclick:()=>{pm.i=k;render()}}))));
- box.append(h('h2',{style:'margin:0'},p.name),price(p));
+ const box=h('div',{class:'mb'},h('div',{class:'pw'},ims.length?h('img',{src:ims[i],alt:p.name}):p.emoji||'👚'));
+ if(ims.length>1)box.append(h('div',{class:'row'},ims.map((x,k)=>h('img',{src:x,alt:'',class:'th'+(k===i?' on':''),onclick:()=>{pm.i=k;render()}}))));
+ box.append(h('h2',{style:'margin:0'},p.name),h('div',{},money(p.price),p.old>p.price?h('s',{class:'mu'},'  '+money(p.old)):''));
  if(p.desc)box.append(h('p',{class:'mu',style:'margin:0;white-space:pre-wrap'},p.desc));
  if(ss.length)box.append(h('div',{class:'mu'},'Size'),h('div',{class:'row'},ss.map(z=>h('button',{class:'chip'+(pm.size===z?' on':''),onclick:()=>{pm.size=z;render()}},z))));
- if(site.sizeGuide)box.append(h('details',{},h('summary',{},'Size guide'),h('div',{class:'mu',style:'white-space:pre-wrap'},site.sizeGuide)));
  box.append(h('div',{class:'mu'},p.qty>0?p.qty+' in stock':'Sold out'),h('div',{class:'row'},
-  h('button',{disabled:p.qty<=0||qtyOf(p.id)>=p.qty,onclick:()=>{if(ss.length&&!pm.size){toast('Choose a size');return}const e=cart.find(c=>c.id===p.id&&c.size===pm.size);if(e)e.qty++;else cart.push({id:p.id,size:pm.size,qty:1});pm=null;toast('Added to cart');render()}},'Add to cart'),
-  h('button',{class:'g',onclick:e=>{tw(p.id);e.target.textContent=wish.includes(p.id)?'♥ Saved':'♡ Wishlist'}},wish.includes(p.id)?'♥ Saved':'♡ Wishlist'),
+  h('button',{disabled:p.qty<=0||qtyOf(p.id)>=p.qty,onclick:()=>{if(ss.length&&!pm.size){toast('Choose a size first');return}const e=cart.find(c=>c.id===p.id&&c.size===pm.size);if(e)e.qty++;else cart.push({id:p.id,size:pm.size,qty:1});pm=null;toast('Added to cart');render()}},'Add to cart'),
+  h('button',{class:'g',onclick:e=>{tw(p.id);e.target.textContent=wish.includes(p.id)?'♥ Saved':'♡ Save'}},wish.includes(p.id)?'♥ Saved':'♡ Save'),
   h('button',{class:'g',onclick:()=>{pm=null;render()}},'Close')));
- const rel=products.filter(x=>x.id!==p.id&&x.cat&&x.cat===p.cat).slice(0,4);
- if(rel.length)box.append(h('div',{class:'mu'},'You may also like'),h('div',{class:'row'},rel.map(x=>h('div',{style:'width:76px;cursor:pointer;text-align:center',onclick:()=>{pm={p:x,size:'',i:0};render()}},h('div',{class:'ti',style:'width:76px;height:76px;font-size:30px;margin:0'},im0(x)),h('div',{class:'mu',style:'font-size:12px'},x.name)))));
  return h('div',{class:'ov c',onclick:e=>{if(e.target.classList.contains('ov')){pm=null;render()}}},box)}
 function drawer(){
  const close=e=>{if(e.target.classList.contains('ov')){cartOpen=false;render()}};
- const box=h('div',{class:'dr'},h('div',{class:'row',style:'justify-content:space-between'},h('h2',{style:'margin:0'},'Your cart'),h('button',{class:'g',onclick:()=>{cartOpen=false;render()}},'Close')));
+ const box=h('div',{class:'dr'},h('div',{class:'row sp'},h('h2',{style:'margin:0'},'Your cart'),h('button',{class:'g',onclick:()=>{cartOpen=false;render()}},'Close')));
  const wrap=()=>h('div',{class:'ov',onclick:close},box);
- if(done){box.append(h('div',{class:'card',style:'text-align:center;margin-top:14px'},h('h2',{},'Order placed 🎉'),h('p',{class:'mu'},'Thank you! We will contact you soon. Your order number:'),h('b',{style:'word-break:break-all'},done),h('div',{class:'row',style:'justify-content:center;margin-top:10px'},h('button',{class:'g',onclick:()=>{try{navigator.clipboard.writeText(done);toast('Copied')}catch(e){}}},'Copy'),h('button',{onclick:()=>{cartOpen=false;trackOpen=true;render()}},'Track order'))));return wrap()}
+ if(done){box.append(h('div',{class:'cd',style:'text-align:center'},h('h2',{},'Order placed'),h('p',{class:'mu'},'Thank you. We will contact you soon. Your order number:'),h('b',{style:'word-break:break-all'},done),h('div',{class:'row',style:'justify-content:center;margin-top:10px'},h('button',{class:'g',onclick:()=>{try{navigator.clipboard.writeText(done);toast('Copied')}catch(e){}}},'Copy number'),h('button',{onclick:()=>{cartOpen=false;trackOpen=true;render()}},'Track order'))));return wrap()}
  const L=cart.map(c=>({c,p:products.find(x=>x.id===c.id)})).filter(x=>x.p);
- if(!L.length){box.append(h('p',{class:'mu'},'Your cart is empty.'));return wrap()}
+ if(!L.length){box.append(h('p',{class:'mu'},'Your cart is empty. Pick something from the collection.'));return wrap()}
  let sub=0;
- L.forEach(({c,p})=>{sub+=p.price*c.qty;box.append(h('div',{class:'card',style:'margin:8px 0'},h('b',{},p.name+(c.size?' · '+c.size:'')),h('div',{class:'row'},
+ L.forEach(({c,p})=>{sub+=p.price*c.qty;box.append(h('div',{class:'cd'},h('b',{},p.name+(c.size?' · '+c.size:'')),h('div',{class:'row'},
   h('button',{class:'g',onclick:()=>{c.qty--;if(c.qty<1)cart=cart.filter(x=>x!==c);render()}},'−'),h('span',{},c.qty),
   h('button',{class:'g',onclick:()=>{if(qtyOf(p.id)<p.qty){c.qty++;render()}else toast('No more in stock')}},'+'),h('span',{style:'margin-left:auto'},money(p.price*c.qty)))))});
  const okc=coupon&&site.couponCode&&coupon.toLowerCase()===String(site.couponCode).trim().toLowerCase();
  const pct=okc?Math.min(90,Math.max(0,parseFloat(site.couponPct)||0)):0,disc=Math.round(sub*pct)/100;
  const fee=parseFloat(site.shipFee)||0,fo=parseFloat(site.freeOver)||0,ship=fo>0&&sub>=fo?0:fee,total=Math.round((sub-disc+ship)*100)/100;
  const ci=h('input',{placeholder:'Coupon code',value:coupon});
- box.append(h('div',{class:'row'},ci,h('button',{class:'g',onclick:()=>{coupon=ci.value.trim();const ok=site.couponCode&&coupon.toLowerCase()===String(site.couponCode).trim().toLowerCase();toast(ok?'Coupon applied':'Invalid coupon');render()}},'Apply')),
-  h('div',{class:'card',style:'margin:10px 0'},h('div',{class:'row',style:'justify-content:space-between'},h('span',{},'Subtotal'),h('span',{},money(sub))),disc?h('div',{class:'row',style:'justify-content:space-between'},h('span',{},'Discount'),h('span',{},'−'+money(disc))):null,h('div',{class:'row',style:'justify-content:space-between'},h('span',{},'Delivery'),h('span',{},ship?money(ship):'Free')),h('h2',{style:'margin:6px 0 0'},'Total: '+money(total))));
+ box.append(h('div',{class:'row'},ci,h('button',{class:'g',onclick:()=>{coupon=ci.value.trim();const ok=site.couponCode&&coupon.toLowerCase()===String(site.couponCode).trim().toLowerCase();toast(ok?'Coupon applied':'Coupon not valid');render()}},'Apply')),
+  h('div',{class:'cd'},h('div',{class:'row sp'},h('span',{},'Subtotal'),h('span',{},money(sub))),disc?h('div',{class:'row sp'},h('span',{},'Discount'),h('span',{},'−'+money(disc))):null,h('div',{class:'row sp'},h('span',{},'Delivery'),h('span',{},ship?money(ship):'Free')),h('h3',{style:'margin-top:6px'},'Total: '+money(total))));
  const fi=(k,ph)=>{const i=h('input',{placeholder:ph,value:form[k]||''});i.oninput=()=>{form[k]=i.value};return i};
  const fp=(k,ph)=>{const i=h('input',{placeholder:ph,value:pay[k]});i.oninput=()=>{pay[k]=i.value};return i};
- const er=h('div',{class:'mu',style:'color:#c33'});
+ const er=h('div',{style:'color:#c33;font-size:14px'});
  box.append(h('div',{class:'fld'},fi('name','Your name'),fi('phone','Phone number'),fi('address','Delivery address'),fi('note','Note (optional)')));
  const ms=METHODS();if(!ms.find(x=>x[0]===pay.m))pay.m=ms[0]?ms[0][0]:'';
- box.append(h('h3',{style:'margin:14px 0 6px'},'Payment method'));
+ box.append(h('h3',{style:'margin:14px 0 8px'},'Payment'));
  if(!ms.length)box.append(h('p',{class:'mu'},'No payment method is set up yet. Please contact the shop.'));
  box.append(h('div',{class:'row'},ms.map(x=>h('button',{class:'chip'+(pay.m===x[0]?' on':''),onclick:()=>{pay.m=x[0];render()}},x[1]))));
  const cur=ms.find(x=>x[0]===pay.m);
- if(cur&&cur[0]!=='cod'){const info=h('div',{class:'card',style:'margin:8px 0'});
+ if(cur&&cur[0]!=='cod'){const info=h('div',{class:'cd'});
   if(cur[0]==='bank')info.append(h('div',{style:'white-space:pre-wrap'},site.bankInfo));
   else info.append(h('div',{},'Send ',h('b',{},money(total)),' to ',h('b',{},site[cur[2]]),' (',cur[1],')'),h('button',{class:'g',style:'margin-top:6px',onclick:()=>{try{navigator.clipboard.writeText(site[cur[2]]);toast('Number copied')}catch(e){}}},'Copy number'));
   if(site.payNote)info.append(h('div',{class:'mu',style:'margin-top:6px'},site.payNote));
-  info.append(h('div',{class:'fld'},h('label',{},cur[0]==='bank'?'Your account / reference':'Your '+cur[1]+' number'),fp('num','01XXXXXXXXX'),h('label',{},'Transaction ID (TrxID)'),fp('trx','e.g. 9H7A5B2C')));box.append(info)}
+  info.append(h('div',{class:'fld'},h('label',{},cur[0]==='bank'?'Your account or reference':'Your '+cur[1]+' number'),fp('num','01XXXXXXXXX'),h('label',{},'Transaction ID (TrxID)'),fp('trx','e.g. 9H7A5B2C')));box.append(info)}
  else if(cur)box.append(h('p',{class:'mu'},'Pay in cash when your order arrives.'));
  box.append(er,h('button',{style:'width:100%;margin-top:8px',onclick:async()=>{
-  if(!String(form.name).trim()||!String(form.phone).trim()){er.textContent='Please enter your name and phone.';return}
+  if(!String(form.name).trim()||!String(form.phone).trim()){er.textContent='Enter your name and phone number.';return}
   if(!cur){er.textContent='No payment method available yet.';return}
-  if(cur[0]!=='cod'&&(pay.trx.trim().length<5||!pay.num.trim())){er.textContent='Please enter your number and the Transaction ID.';return}
+  if(cur[0]!=='cod'&&(pay.trx.trim().length<5||!pay.num.trim())){er.textContent='Enter your number and the Transaction ID.';return}
   try{const r=await addDoc(collection(db,'orders'),{items:L.map(({c,p})=>({id:p.id,name:p.name,size:c.size||'',qty:c.qty,price:p.price})),total,ship,disc,name:form.name.trim().slice(0,90),phone:form.phone.trim().slice(0,35),address:String(form.address||'').trim().slice(0,300),note:String(form.note||'').trim().slice(0,300),status:'new',created:Date.now(),pay:cur[1],trx:cur[0]==='cod'?'':pay.trx.trim().slice(0,35),payNum:cur[0]==='cod'?'':pay.num.trim().slice(0,35)});
    mine=[{id:r.id,t:Date.now()},...mine].slice(0,10);LS.s('mo',mine);LS.s('cu',{name:form.name,phone:form.phone,address:form.address});
-   cart=[];coupon='';form.note='';pay={m:'',num:'',trx:''};done=r.id;render()}catch(e){er.textContent='Could not send the order. Please try again.'}}},'Place order'));
+   cart=[];coupon='';form.note='';pay={m:'',num:'',trx:''};done=r.id;render()}catch(e){er.textContent='Order not sent ('+(e.code||'error')+'). Check your connection and try again.'}}},'Place order'));
  return wrap()}
 function ordCard(o){const ks=['new','confirmed','shipped','done'],ix=ks.indexOf(o.status);
- return h('div',{class:'card'},h('div',{class:'mu',style:'word-break:break-all'},'Order '+o.id),
-  o.status==='cancelled'?h('b',{style:'color:#c33'},'Cancelled'):h('div',{class:'stp'},ks.map((k,j)=>h('span',{class:j<=ix?'on':''},ST[k]))),
-  h('div',{style:'margin-top:8px'},itx(o)),h('b',{},money(o.total)))}
-function trackModal(){const box=h('div',{class:'card mb'},h('h2',{style:'margin:0'},'Track your order'));
+ return h('div',{class:'cd'},h('div',{class:'mu',style:'word-break:break-all'},'Order '+o.id),o.status==='cancelled'?h('b',{style:'color:#c33'},'Cancelled'):h('div',{class:'stp'},ks.map((k,j)=>h('span',{class:j<=ix?'on':''},ST[k]))),h('div',{style:'margin-top:8px'},itx(o)),h('b',{},money(o.total)))}
+function trackModal(){const box=h('div',{class:'mb'},h('h2',{style:'margin:0'},'Track your order'));
  const i1=h('input',{placeholder:'Order number'}),out=h('div',{style:'display:grid;gap:8px'});
- const show=async id=>{try{const s=await getDoc(doc(db,'orders',id.trim()));out.append(s.exists()?ordCard({id:s.id,...s.data()}):h('p',{class:'mu'},'No order found.'))}catch(e){out.append(h('p',{class:'mu'},'Could not find that order.'))}};
- box.append(i1,h('button',{onclick:()=>{out.replaceChildren();if(i1.value.trim())show(i1.value)}},'Check'),out,h('button',{class:'g',onclick:()=>{trackOpen=false;render()}},'Close'));
+ const show=async id=>{try{const s=await getDoc(doc(db,'orders',id.trim()));out.append(s.exists()?ordCard({id:s.id,...s.data()}):h('p',{class:'mu'},'No order found with that number.'))}catch(e){out.append(h('p',{class:'mu'},'Could not find that order.'))}};
+ box.append(i1,h('button',{onclick:()=>{out.replaceChildren();if(i1.value.trim())show(i1.value)}},'Check status'),out,h('button',{class:'g',onclick:()=>{trackOpen=false;render()}},'Close'));
  if(mine.length){out.append(h('div',{class:'mu'},'Your recent orders'));mine.forEach(x=>show(x.id))}
  return h('div',{class:'ov c',onclick:e=>{if(e.target.classList.contains('ov')){trackOpen=false;render()}}},box)}
-function loginModal(){const box=h('div',{class:'card mb',style:'max-width:340px'});
+function loginModal(){const box=h('div',{class:'mb',style:'max-width:340px'});
  if(loginFor==='choose'){box.append(h('b',{},'Staff login'),...Object.keys(RN).map(r=>h('button',{class:'g',onclick:()=>{loginFor=r;lmsg='';render()}},RN[r])),h('button',{class:'g',onclick:()=>{loginFor=null;render()}},'Cancel'))}
  else{const pw=h('input',{type:'password',placeholder:'Password'});
   const gg=async()=>{try{await signInWithEmailAndPassword(auth,RE[loginFor],pw.value);role=loginFor;loginFor=null;lmsg='';openPanel()}catch(e){lmsg='Wrong password';render()}};
   pw.onkeydown=e=>{if(e.key==='Enter')gg()};box.append(h('b',{},RN[loginFor]+' login'),pw,h('div',{class:'mu'},lmsg),h('div',{class:'row'},h('button',{onclick:gg},'Log in'),h('button',{class:'g',onclick:()=>{loginFor=null;render()}},'Cancel')));setTimeout(()=>pw.focus(),0)}
  return h('div',{class:'ov c'},box)}
-const sl2=u=>/^https:\/\//.test(u||'')?u:null;
+const hs=u=>/^https:\/\//.test(u||'')?u:null;
 function foot(){const c=site.contact||{},ms=METHODS();
- const a=h('div',{},h('b',{class:'serif',style:'font-size:22px;color:var(--tx)'},site.name),site.footer?h('p',{},site.footer):null);
+ const a=h('div',{},h('div',{class:'logo',style:'color:var(--tx)'},site.name),site.footer?h('p',{},site.footer):null);
  const b=h('div',{},h('b',{style:'color:var(--tx)'},'Contact'));
  const add=(l,v,link)=>{if(v)b.append(h('div',{},l+': ',link?h('a',{href:link},v):v))};
  add('Email',c.email,/^[^\s@<>"']+@[^\s@<>"']+$/.test(c.email||'')?'mailto:'+c.email:null);add('Phone',c.phone,/^[+\d\s()-]+$/.test(c.phone||'')?'tel:'+c.phone.replace(/\s/g,''):null);add('Address',c.address);add('Hours',c.hours);
  const d=h('div',{},h('b',{style:'color:var(--tx)'},'Follow & pay'));
- if(sl2(c.instagram))d.append(h('div',{},h('a',{href:c.instagram,target:'_blank',rel:'noopener'},'Instagram')));if(sl2(c.facebook))d.append(h('div',{},h('a',{href:c.facebook,target:'_blank',rel:'noopener'},'Facebook')));
- if(ms.length)d.append(h('div',{},'We accept: '+ms.map(x=>x[1]).join(' · ')));
+ if(hs(c.instagram))d.append(h('div',{},h('a',{href:c.instagram,target:'_blank',rel:'noopener'},'Instagram')));if(hs(c.facebook))d.append(h('div',{},h('a',{href:c.facebook,target:'_blank',rel:'noopener'},'Facebook')));
+ if(ms.length)d.append(h('div',{},'We accept: '+ms.map(x=>x[1]).join(', ')));
  d.append(h('div',{style:'margin-top:8px'},h('button',{class:'g',style:'padding:4px 10px;font-size:12px',onclick:()=>{loginFor='choose';render()}},'Staff login')));
  return h('footer',{},h('div',{class:'fg'},a,b,d))}
 function inp(o,k,type='text',step){const a={type,value:o[k]??''};if(step)a.step=step;const i=h('input',a);i.oninput=()=>{o[k]=type==='number'?parseFloat(i.value)||0:i.value};return i}
@@ -220,57 +190,54 @@ function ta(o,k,r=3){const t=h('textarea',{rows:r,value:o[k]??''});t.oninput=()=
 function sel(o,k,opts){const s=h('select',{},opts.map(([v,l])=>h('option',{value:v},l)));s.value=o[k]??opts[0][0];s.onchange=()=>{o[k]=s.value};return s}
 const fld=(l,e)=>h('div',{class:'fld'},h('label',{},l),e);
 async function toData(f,w=640,qq=.72){const b=await createImageBitmap(f),W=Math.min(w,b.width),c=document.createElement('canvas');c.width=W;c.height=Math.round(b.height*W/b.width);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',qq)}
-function imgF(l,o,k,w,qq){const s=h('span',{class:'mu'},o[k]?'Set ✓':'None');const f=h('input',{type:'file',accept:'image/*'});f.onchange=async()=>{if(!f.files[0])return;s.textContent='Working…';try{o[k]=await toData(f.files[0],w,qq);s.textContent='Added ✓ press Save'}catch(e){s.textContent='Failed'}};return fld(l,h('div',{class:'row'},f,s,h('button',{class:'g',onclick:()=>{o[k]='';s.textContent='Removed — press Save'}},'Remove')))}
+function imgF(l,o,k,w,qq){const s=h('span',{class:'mu'},o[k]?'Set':'None');const f=h('input',{type:'file',accept:'image/*'});f.onchange=async()=>{if(!f.files[0])return;s.textContent='Working…';try{o[k]=await toData(f.files[0],w,qq);s.textContent='Added. Press Save.'}catch(e){s.textContent='Failed'}};return fld(l,h('div',{class:'row'},f,s,h('button',{class:'g',onclick:()=>{o[k]='';s.textContent='Removed. Press Save.'}},'Remove')))}
 const prod=p=>({name:p.name||'',price:+p.price||0,old:+p.old||0,qty:parseInt(p.qty)||0,emoji:p.emoji||'',img:p.img||'',img2:p.img2||'',img3:p.img3||'',cat:(p.cat||'').trim(),sizes:p.sizes||'',desc:p.desc||'',badge:p.badge||'',feat:p.feat==='yes'?'yes':'no',created:p.created||Date.now()});
 async function saveSite(){try{if(role==='owner'){const o={};KEYS.forEach(k=>o[k]=SD[k]??'');o.contact=SD.contact||{};await setDoc(doc(db,'site','main'),o,{merge:true})}
- else await updateDoc(doc(db,'site','main'),{banner:SD.banner||'',accent:SD.accent,theme:SD.theme||'classic',anim:SD.anim||'on'});toast('Saved ✓')}catch(e){toast(e.code==='not-found'?'The Owner must save once first':'Failed: '+e.code)}}
-async function loadOrders(){try{const s=await getDocs(collection(db,'orders'));ODATA=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created||0)-(a.created||0));OERR=''}catch(e){ODATA=[];OERR='Could not load orders ('+e.code+'). Publish the latest Firebase rules (Step 1).'}if(view==='panel')render()}
-async function loadSubs(){try{const s=await getDocs(collection(db,'subs'));SUBS=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created||0)-(a.created||0))}catch(e){SUBS=[]}if(view==='panel')render()}
+ else await updateDoc(doc(db,'site','main'),{banner:SD.banner||'',accent:SD.accent,theme:SD.theme||'light',anim:SD.anim||'on'});toast('Saved')}catch(e){toast(e.code==='not-found'?'The Owner must save once first':'Failed: '+e.code)}}
+async function loadOrders(){try{const s=await getDocs(collection(db,'orders'));OD=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created||0)-(a.created||0));OERR=''}catch(e){OD=[];OERR='Could not load orders ('+e.code+'). Publish the latest Firebase rules.'}if(view==='panel')render()}
 async function adj(o,sg){const t={};(o.items||[]).forEach(i=>t[i.id]=(t[i.id]||0)+i.qty);for(const id of Object.keys(t)){const p=products.find(x=>x.id===id);if(!p)continue;const n=Math.max(0,(parseInt(p.qty)||0)+sg*t[id]);await updateDoc(doc(db,'products',id),{qty:n});const pd=PD.find(x=>x.id===id);if(pd)pd.qty=n}}
-async function setSt(o,st){try{if(st==='confirmed')await adj(o,-1);if(st==='cancelled'&&['confirmed','shipped'].includes(o.status))await adj(o,1);await updateDoc(doc(db,'orders',o.id),{status:st});o.status=st;toast('Updated ✓');render()}catch(e){toast('Failed: '+e.code)}}
-function sOrd(o){const ph=String(o.phone||'').replace(/\D/g,''),wa=ph.startsWith('0')?'88'+ph:ph,acts=[];
- if(o.status==='new')acts.push(h('button',{onclick:()=>setSt(o,'confirmed')},'Confirm (reduce stock)'));
- if(o.status==='confirmed')acts.push(h('button',{onclick:()=>setSt(o,'shipped')},'Mark shipped'));
- if(o.status==='shipped')acts.push(h('button',{onclick:()=>setSt(o,'done')},'Mark delivered'));
- if(['new','confirmed','shipped'].includes(o.status))acts.push(h('button',{class:'g',onclick:()=>{if(confirm('Cancel this order?'))setSt(o,'cancelled')}},'Cancel'));
- acts.push(h('button',{class:'d',onclick:async()=>{if(!confirm('Delete this order?'))return;try{await deleteDoc(doc(db,'orders',o.id));ODATA=ODATA.filter(x=>x.id!==o.id);render()}catch(e){toast('Failed: '+e.code)}}},'Delete'));
- return h('div',{class:'card'},h('div',{class:'row',style:'justify-content:space-between'},h('b',{},o.name),h('span',{class:'chip on'},ST[o.status]||o.status)),
+async function setSt(o,st){try{if(st==='confirmed')await adj(o,-1);if(st==='cancelled'&&['confirmed','shipped'].includes(o.status))await adj(o,1);await updateDoc(doc(db,'orders',o.id),{status:st});o.status=st;toast('Updated');render()}catch(e){toast('Failed: '+e.code)}}
+function sOrd(o){const ph=String(o.phone||'').replace(/\D/g,''),wa=ph.startsWith('0')?'88'+ph:ph,ac=[];
+ if(o.status==='new')ac.push(h('button',{onclick:()=>setSt(o,'confirmed')},'Confirm (reduce stock)'));
+ if(o.status==='confirmed')ac.push(h('button',{onclick:()=>setSt(o,'shipped')},'Mark shipped'));
+ if(o.status==='shipped')ac.push(h('button',{onclick:()=>setSt(o,'done')},'Mark delivered'));
+ if(['new','confirmed','shipped'].includes(o.status))ac.push(h('button',{class:'g',onclick:()=>{if(confirm('Cancel this order?'))setSt(o,'cancelled')}},'Cancel'));
+ ac.push(h('button',{class:'d',onclick:async()=>{if(!confirm('Delete this order?'))return;try{await deleteDoc(doc(db,'orders',o.id));OD=OD.filter(x=>x.id!==o.id);render()}catch(e){toast('Failed: '+e.code)}}},'Delete'));
+ return h('div',{class:'cd',style:'margin:0'},h('div',{class:'row sp'},h('b',{},o.name),h('span',{class:'chip on'},ST[o.status]||o.status)),
   h('div',{class:'mu'},'#'+o.id.slice(0,8)+' · '+new Date(o.created).toLocaleString()),h('div',{},o.phone+' · '+(o.address||'No address')),o.note?h('div',{class:'mu'},'Note: '+o.note):null,h('div',{},itx(o)),
-  h('div',{class:'mu'},'Payment: '+(o.pay||'—')+(o.trx?' · TrxID '+o.trx:'')+(o.payNum?' · from '+o.payNum:'')),
+  h('div',{class:'mu'},'Payment: '+(o.pay||'-')+(o.trx?' · TrxID '+o.trx:'')+(o.payNum?' · from '+o.payNum:'')),
   h('b',{},money(o.total)+(o.ship?' · delivery '+money(o.ship):'')+(o.disc?' · discount '+money(o.disc):'')),
-  h('div',{class:'row',style:'margin-top:8px'},h('a',{class:'lk',href:'tel:'+ph},'Call'),h('a',{class:'lk',href:'https://wa.me/'+wa,target:'_blank',rel:'noopener'},'WhatsApp'),acts))}
+  h('div',{class:'row',style:'margin-top:8px'},h('a',{href:'tel:'+ph},'Call'),h('a',{href:'https://wa.me/'+wa,target:'_blank',rel:'noopener'},'WhatsApp'),ac))}
 function ordersTab(m){
- if(ODATA===null){loadOrders();m.append(h('p',{class:'mu'},'Loading orders…'));return}
- if(OERR)m.append(h('div',{class:'card',style:'color:#c33'},OERR));
- const cnt=k=>ODATA.filter(o=>o.status===k).length,rev=ODATA.filter(o=>o.status==='done').reduce((a,o)=>a+(+o.total||0),0);
- m.append(h('div',{class:'two'},h('div',{class:'card'},h('div',{class:'mu'},'New orders'),h('h2',{style:'margin:0'},String(cnt('new')))),h('div',{class:'card'},h('div',{class:'mu'},'Delivered sales'),h('h2',{style:'margin:0'},money(rev)))));
- m.append(h('div',{class:'tabs',style:'margin-top:10px'},[['new','New'],['confirmed','Confirmed'],['shipped','Shipped'],['done','Delivered'],['cancelled','Cancelled'],['all','All']].map(([k,l])=>h('button',{class:'chip'+(ofl===k?' on':''),onclick:()=>{ofl=k;render()}},l+(k==='all'?' ('+ODATA.length+')':' ('+cnt(k)+')')))));
+ if(OD===null){loadOrders();m.append(h('p',{class:'mu'},'Loading orders…'));return}
+ if(OERR)m.append(h('div',{class:'cd',style:'color:#c33'},OERR));
+ const cnt=k=>OD.filter(o=>o.status===k).length,rev=OD.filter(o=>o.status==='done').reduce((a,o)=>a+(+o.total||0),0);
+ m.append(h('div',{class:'two'},h('div',{class:'cd',style:'margin:0'},h('div',{class:'mu'},'New orders'),h('h2',{style:'margin:0'},String(cnt('new')))),h('div',{class:'cd',style:'margin:0'},h('div',{class:'mu'},'Delivered sales'),h('h2',{style:'margin:0'},money(rev)))));
+ m.append(h('div',{class:'tabs'},[['new','New'],['confirmed','Confirmed'],['shipped','Shipped'],['done','Delivered'],['cancelled','Cancelled'],['all','All']].map(([k,l])=>h('button',{class:'chip'+(ofl===k?' on':''),onclick:()=>{ofl=k;render()}},l+' ('+(k==='all'?OD.length:cnt(k))+')'))));
  const lst=h('div',{style:'display:grid;gap:10px;margin-top:8px'});
- const dl=()=>{lst.replaceChildren();const L=ODATA.filter(o=>(ofl==='all'||o.status===ofl)&&(!oq||(o.name+' '+o.phone+' '+o.id).toLowerCase().includes(oq.toLowerCase())));if(!L.length)lst.append(h('p',{class:'mu'},'No orders here.'));L.forEach(o=>lst.append(sOrd(o)))};
+ const dl=()=>{lst.replaceChildren();const L=OD.filter(o=>(ofl==='all'||o.status===ofl)&&(!oq||(o.name+' '+o.phone+' '+o.id).toLowerCase().includes(oq.toLowerCase())));if(!L.length)lst.append(h('p',{class:'mu'},'No orders here yet.'));L.forEach(o=>lst.append(sOrd(o)))};
  const s=h('input',{placeholder:'Search name, phone or order number',value:oq});s.oninput=()=>{oq=s.value;dl()};
- m.append(h('div',{class:'row'},s,h('button',{class:'g',onclick:()=>{ODATA=null;render()}},'Refresh')),lst);dl()}
+ m.append(h('div',{class:'row'},s,h('button',{class:'g',onclick:()=>{OD=null;render()}},'Refresh')),lst);dl()}
 function panel(m){if(!role){view='shop';return render()}
  const own=role==='owner',ad=role==='admin';
- const T=own?[['orders','Orders'],['products','Products'],['design','Design'],['banners','Banners'],['texts','Texts'],['pay','Pay & delivery'],['contact','Contact'],['subs','Customers'],['acct','Account']]:ad?[['orders','Orders'],['products','Products'],['subs','Customers'],['acct','Account']]:[['design','Design'],['acct','Account']];
+ const T=own?[['orders','Orders'],['products','Products'],['design','Design'],['banners','Banners'],['texts','Texts'],['pay','Pay & delivery'],['contact','Contact'],['acct','Account']]:ad?[['orders','Orders'],['products','Products'],['acct','Account']]:[['design','Design'],['acct','Account']];
  if(!T.find(x=>x[0]===ptab))ptab=T[0][0];
- m.append(h('h2',{},RN[role]+' panel'),h('div',{class:'tabs'},T.map(([k,l])=>h('button',{class:'chip'+(ptab===k?' on':''),onclick:()=>{ptab=k;render()}},l+(k==='orders'&&ODATA?' ('+ODATA.filter(o=>o.status==='new').length+')':'')))));
+ m.append(h('h2',{style:'margin-top:20px'},RN[role]+' panel'),h('div',{class:'tabs'},T.map(([k,l])=>h('button',{class:'chip'+(ptab===k?' on':''),onclick:()=>{ptab=k;render()}},l+(k==='orders'&&OD?' ('+OD.filter(o=>o.status==='new').length+')':'')))));
  const save=()=>h('p',{},h('button',{onclick:saveSite},'Save changes'));
- const box=(t,...k)=>h('div',{class:'card',style:'margin:10px 0'},h('h3',{style:'margin:0'},t),...k);
+ const box=(t,...k)=>h('div',{class:'cd'},h('h3',{},t),...k);
  if(ptab==='orders')ordersTab(m);
- if(ptab==='design')m.append(box('Design',own?fld('Website name',inp(SD,'name')):null,own?fld('Currency symbol (৳, $ …)',inp(SD,'cur')):null,fld('Theme',sel(SD,'theme',[['classic','Classic cream'],['noir','Noir (dark luxury)'],['blush','Blush pink'],['forest','Forest green']])),fld('Accent colour (buttons)',inp(SD,'accent','color')),fld('Animations',sel(SD,'anim',[['on','On'],['off','Off']])),fld('Top bar text (separate messages with |)',inp(SD,'banner'))),save());
- if(ptab==='banners')m.append(h('p',{class:'mu'},'Home banners slide automatically. Leave a title empty to hide that slide.'),...[1,2,3].map(i=>box('Banner '+i,fld('Title',inp(SD,'s'+i+'t')),fld('Subtitle',inp(SD,'s'+i+'s')),fld('Button text',inp(SD,'s'+i+'b')),imgF('Background image',SD,'s'+i+'i',1000,.62))),save());
- if(ptab==='texts')m.append(box('Page texts',fld('Perk 1',inp(SD,'perk1')),fld('Perk 2',inp(SD,'perk2')),fld('Perk 3',inp(SD,'perk3')),fld('About title',inp(SD,'aboutTitle')),fld('About text',ta(SD,'about')),fld('Shipping title',inp(SD,'shipTitle')),fld('Shipping text',ta(SD,'shipping')),fld('Size guide (shown on products)',ta(SD,'sizeGuide',4)),fld('Questions & answers (one per line: Question | Answer)',ta(SD,'faq',5)),fld('Reviews (one per line: Quote | Name)',ta(SD,'rev',4)),fld('Footer text',inp(SD,'footer'))),save());
- if(ptab==='pay')m.append(box('Payment methods',h('p',{class:'mu',style:'margin:4px 0'},'Leave a number empty to hide that method.'),fld('Cash on delivery',sel(SD,'payCod',[['on','On'],['off','Off']])),fld('bKash number',inp(SD,'bkashNum')),fld('Nagad number',inp(SD,'nagadNum')),fld('Rocket number',inp(SD,'rocketNum')),fld('Upay number',inp(SD,'upayNum')),fld('Bank details (name, account, branch)',ta(SD,'bankInfo')),fld('Payment note shown to customers',ta(SD,'payNote'))),
-  box('Delivery & coupon',fld('Delivery fee',inp(SD,'shipFee')),fld('Free delivery over (0 = never free)',inp(SD,'freeOver')),fld('Coupon code (empty = none)',inp(SD,'couponCode')),fld('Coupon discount %',inp(SD,'couponPct'))),save());
- if(ptab==='contact'){SD.contact=SD.contact||{};m.append(box('Contact & social (shown to all customers)',...[['email','Email'],['phone','Phone'],['address','Address'],['hours','Opening hours'],['instagram','Instagram link (https://…)'],['facebook','Facebook link (https://…)'],['whatsapp','WhatsApp number with country code (88017…)']].map(([k,l])=>fld(l,inp(SD.contact,k)))),save())}
- if(ptab==='subs'){if(SUBS===null){loadSubs();m.append(h('p',{class:'mu'},'Loading…'))}else{m.append(h('h3',{},'Subscribers ('+SUBS.length+')'));if(!SUBS.length)m.append(h('p',{class:'mu'},'No subscribers yet.'));SUBS.forEach(s=>m.append(h('div',{class:'card row',style:'margin:6px 0;justify-content:space-between'},h('span',{},s.email),h('button',{class:'d',onclick:async()=>{try{await deleteDoc(doc(db,'subs',s.id));SUBS=SUBS.filter(x=>x.id!==s.id);render()}catch(e){toast('Failed')}}},'Delete'))))}}
+ if(ptab==='design')m.append(box('Design',own?fld('Website name',inp(SD,'name')):null,own?fld('Currency symbol',inp(SD,'cur')):null,fld('Theme',sel(SD,'theme',[['light','Light'],['noir','Noir (dark)']])),fld('Accent colour',inp(SD,'accent','color')),fld('Animations',sel(SD,'anim',[['on','On'],['off','Off']])),fld('Top bar messages (separate with |)',inp(SD,'banner'))),save());
+ if(ptab==='banners')m.append(h('p',{class:'mu'},'Home banners slide automatically. Leave a title empty to hide a slide.'),...[1,2,3].map(i=>box('Banner '+i,fld('Title',inp(SD,'s'+i+'t')),fld('Subtitle',inp(SD,'s'+i+'s')),fld('Button text',inp(SD,'s'+i+'b')),imgF('Background image',SD,'s'+i+'i',1000,.62))),save());
+ if(ptab==='texts')m.append(box('Page texts',fld('Perk 1',inp(SD,'perk1')),fld('Perk 2',inp(SD,'perk2')),fld('Perk 3',inp(SD,'perk3')),fld('About title',inp(SD,'aboutTitle')),fld('About text',ta(SD,'about')),fld('Delivery title',inp(SD,'shipTitle')),fld('Delivery text',ta(SD,'shipping')),fld('Footer text',inp(SD,'footer'))),save());
+ if(ptab==='pay')m.append(box('Payment methods',h('p',{class:'mu',style:'margin:4px 0'},'Leave a number empty to hide that method.'),fld('Cash on delivery',sel(SD,'payCod',[['on','On'],['off','Off']])),fld('bKash number',inp(SD,'bkashNum')),fld('Nagad number',inp(SD,'nagadNum')),fld('Rocket number',inp(SD,'rocketNum')),fld('Upay number',inp(SD,'upayNum')),fld('Bank details',ta(SD,'bankInfo')),fld('Note shown to customers',ta(SD,'payNote'))),
+  box('Delivery & coupon',fld('Delivery fee',inp(SD,'shipFee')),fld('Free delivery over (0 = never)',inp(SD,'freeOver')),fld('Coupon code (empty = none)',inp(SD,'couponCode')),fld('Coupon discount %',inp(SD,'couponPct'))),save());
+ if(ptab==='contact'){SD.contact=SD.contact||{};m.append(box('Contact & social (public)',...[['email','Email'],['phone','Phone'],['address','Address'],['hours','Opening hours'],['instagram','Instagram link (https://…)'],['facebook','Facebook link (https://…)'],['whatsapp','WhatsApp number with country code (88017…)']].map(([k,l])=>fld(l,inp(SD.contact,k)))),save())}
  if(ptab==='products'){
-  PD.forEach((p,i)=>{const c=h('div',{class:'card',style:'margin:10px 0'},fld('Name',inp(p,'name')),h('div',{class:'two'},fld('Price',inp(p,'price','number','0.01')),fld('Old price (sale)',inp(p,'old','number','0.01'))),h('div',{class:'two'},fld('Stock'+(p.qty<=5?' ⚠ low':''),inp(p,'qty','number','1')),fld('Category',inp(p,'cat'))),h('div',{class:'two'},fld('Badge (e.g. New)',inp(p,'badge')),fld('Show on home',sel(p,'feat',[['no','No'],['yes','Featured']]))),fld('Sizes (S,M,L,XL)',inp(p,'sizes')),fld('Description',ta(p,'desc')),fld('Emoji (if no photo)',inp(p,'emoji')));
+  PD.forEach((p,i)=>{const c=h('div',{class:'cd'},fld('Name',inp(p,'name')),h('div',{class:'two'},fld('Price',inp(p,'price','number','0.01')),fld('Old price (sale)',inp(p,'old','number','0.01'))),h('div',{class:'two'},fld('Stock'+(p.qty<=5?' (low)':''),inp(p,'qty','number','1')),fld('Category',inp(p,'cat'))),h('div',{class:'two'},fld('Badge (e.g. New)',inp(p,'badge')),fld('Show on home',sel(p,'feat',[['no','No'],['yes','Featured']]))),fld('Sizes (S,M,L,XL)',inp(p,'sizes')),fld('Description',ta(p,'desc')),fld('Emoji (if no photo)',inp(p,'emoji')));
    if(own)c.append(imgF('Photo 1',p,'img',640,.72),imgF('Photo 2',p,'img2',640,.72),imgF('Photo 3',p,'img3',640,.72));
-   c.append(h('div',{class:'row',style:'margin-top:8px'},h('button',{onclick:async()=>{try{await setDoc(doc(db,'products',p.id),prod(p));toast('Saved ✓')}catch(e){toast('Failed: '+e.code)}}},'Save'),
+   c.append(h('div',{class:'row',style:'margin-top:8px'},h('button',{onclick:async()=>{try{await setDoc(doc(db,'products',p.id),prod(p));toast('Saved')}catch(e){toast('Failed: '+e.code)}}},'Save'),
     h('button',{class:'d',onclick:async()=>{if(!confirm('Delete this product?'))return;try{await deleteDoc(doc(db,'products',p.id));PD.splice(i,1);render()}catch(e){toast('Failed: '+e.code)}}},'Delete')));m.append(c)});
-  m.append(h('p',{class:'row'},h('button',{class:'g',onclick:async()=>{try{const n={name:'New item',price:1000,old:0,qty:10,emoji:'👚',img:'',img2:'',img3:'',cat:'Tops',sizes:'S,M,L,XL',desc:'',badge:'',feat:'no',created:Date.now()};const r=await addDoc(collection(db,'products'),n);PD.push({id:r.id,...n});render()}catch(e){toast('Failed: '+e.code)}}},'+ Add product'),
-   own&&!PD.length?h('button',{class:'g',onclick:async()=>{try{for(const n of[['Classic Tee',1200,40,'👕','Tops','S,M,L,XL'],['Slim Jeans',2500,25,'👖','Bottoms','28,30,32,34'],['Wool Sweater',3200,12,'🧶','Tops','S,M,L'],['Summer Dress',2800,18,'👗','Dresses','S,M,L'],['Rain Jacket',4500,9,'🧥','Outerwear','M,L,XL'],['Sneakers',3500,30,'👟','Shoes','40,41,42,43']]){const o={name:n[0],price:n[1],old:0,qty:n[2],emoji:n[3],img:'',img2:'',img3:'',cat:n[4],sizes:n[5],desc:'',badge:'',feat:'yes',created:Date.now()};const r=await addDoc(collection(db,'products'),o);PD.push({id:r.id,...o})}render()}catch(e){toast('Failed: '+e.code)}}},'Add sample products'):null))}
+  m.append(h('p',{class:'row'},h('button',{class:'g',onclick:async()=>{try{const n={name:'New item',price:1000,old:0,qty:10,emoji:'👚',img:'',img2:'',img3:'',cat:'Tops',sizes:'S,M,L,XL',desc:'',badge:'',feat:'no',created:Date.now()};const r=await addDoc(collection(db,'products'),n);PD.push({id:r.id,...n});render()}catch(e){toast('Failed: '+e.code)}}},'Add product')))}
  if(ptab==='acct'){const np=h('input',{type:'password',placeholder:'New password (6+ characters)'});
-  m.append(box('Change my password',np,h('p',{},h('button',{onclick:async()=>{try{await updatePassword(auth.currentUser,np.value);np.value='';toast('Password changed ✓')}catch(e){toast(e.code==='auth/requires-recent-login'?'Log out, log in again, then retry':'Failed: '+e.code)}}},'Change password'))))}}
+  m.append(box('Change my password',np,h('p',{},h('button',{onclick:async()=>{try{await updatePassword(auth.currentUser,np.value);np.value='';toast('Password changed')}catch(e){toast(e.code==='auth/requires-recent-login'?'Log out, log in again, then retry':'Failed: '+e.code)}}},'Change password'))))}}
 </script></body></html>
