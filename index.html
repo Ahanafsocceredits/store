@@ -41,14 +41,15 @@ import{getFirestore,doc,collection,onSnapshot,getDocs,setDoc,updateDoc,addDoc,de
 const app=initializeApp({apiKey:"AIzaSyD9ZrSph_iic2AN9F6VHueB8oLvFjKpV8A",authDomain:"mystore-3374c.firebaseapp.com",projectId:"mystore-3374c",storageBucket:"mystore-3374c.firebasestorage.app",messagingSenderId:"924000554763",appId:"1:924000554763:web:6f399d2091141ceff99c0e"});
 const auth=getAuth(app),db=getFirestore(app),$=document.getElementById('app');
 const RE={owner:'owner@mystore.app',admin:'admin@mystore.app',dev:'dev@mystore.app'},RN={owner:'Owner',admin:'Admin',dev:'Developer'};
-const DEF={name:'My Clothing Store',banner:'',accent:'#b4472b',theme:'classic',anim:'on',heroTitle:'Dress the way you feel',heroSub:'Premium pieces, made to last. New arrivals every week.',heroBtn:'Shop the collection',perk1:'Free delivery over $100',perk2:'Easy 7-day returns',perk3:'Quality you can feel',aboutTitle:'Our story',about:'We make clothing that fits well, feels great and lasts. Every piece is chosen with care.',shipTitle:'Shipping & returns',shipping:'Orders ship within 2 business days. Returns accepted within 7 days if unworn.',footer:'Thank you for shopping with us.'};
+const DEF={name:'My Clothing Store',banner:'',accent:'#b4472b',theme:'classic',anim:'on',cur:'৳',heroTitle:'Dress the way you feel',heroSub:'Premium pieces, made to last. New arrivals every week.',heroBtn:'Shop the collection',perk1:'Free delivery over ৳5000',perk2:'Easy 7-day returns',perk3:'Quality you can feel',aboutTitle:'Our story',about:'We make clothing that fits well, feels great and lasts. Every piece is chosen with care.',shipTitle:'Shipping & returns',shipping:'Orders ship within 2 business days. Returns accepted within 7 days if unworn.',footer:'Thank you for shopping with us.',payCod:'on',bkashNum:'',nagadNum:'',rocketNum:'',upayNum:'',bankInfo:'',payNote:'Send the exact total, then enter your number and Transaction ID below. We confirm your order after checking the payment.'};
 const KEYS=Object.keys(DEF);
-let site={...DEF,contact:{}},products=[],PD=[],SD={},role=null,view='shop',cart=[],loginFor=null,lmsg='',cat='All',q='',pm=null,cartOpen=false,omsg='',form={name:'',phone:'',address:''},err='';
+let site={...DEF,contact:{}},products=[],PD=[],SD={},role=null,view='shop',cart=[],loginFor=null,lmsg='',cat='All',q='',pm=null,cartOpen=false,omsg='',form={name:'',phone:'',address:''},pay={m:'',num:'',trx:''};
 const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x.startsWith('on'))e[x]=v;else if(x==='class')e.className=v;else e[x]=v}k.flat().forEach(c=>e.append(c instanceof Node?c:document.createTextNode(c??'')));return e};
-const money=n=>'$'+Number(n||0).toFixed(2);
+const money=n=>{const v=Number(n||0);return(site.cur||'৳')+(Number.isInteger(v)?v:v.toFixed(2))};
 const toast=t=>{const d=h('div',{class:'toast'},t);document.body.append(d);setTimeout(()=>d.remove(),2200)};
 const sizesOf=p=>String(p.sizes||'').split(',').map(s=>s.trim()).filter(Boolean);
 const qtyOf=id=>cart.filter(c=>c.id===id).reduce((a,c)=>a+c.qty,0);
+const METHODS=()=>{const L=[];if(site.payCod!=='off')L.push(['cod','Cash on delivery','']);[['bkash','bKash','bkashNum'],['nagad','Nagad','nagadNum'],['rocket','Rocket','rocketNum'],['upay','Upay','upayNum']].forEach(([k,l,f])=>{if(String(site[f]||'').trim())L.push([k,l,f])});if(String(site.bankInfo||'').trim())L.push(['bank','Bank transfer','bankInfo']);return L};
 function apply(){const r=document.documentElement;r.dataset.theme=site.theme||'classic';r.dataset.anim=site.anim==='off'?'off':'on';r.style.setProperty('--ac',/^#[0-9a-f]{6}$/i.test(site.accent)?site.accent:'#b4472b');document.title=site.name}
 function reveal(){const els=[...$.querySelectorAll('.rv:not(.in)')];if(site.anim==='off'||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});els.forEach(e=>io.observe(e))}
@@ -90,27 +91,44 @@ function modal(){const p=pm.p,ss=sizesOf(p);const box=h('div',{class:'card mb'},
   h('button',{class:'g',onclick:()=>{pm=null;render()}},'Close')));
  return h('div',{class:'ov c',onclick:e=>{if(e.target.classList.contains('ov')){pm=null;render()}}},box)}
 function drawer(){const L=cart.map(c=>({c,p:products.find(x=>x.id===c.id)})).filter(x=>x.p);let t=0;
+ const close=e=>{if(e.target.classList.contains('ov')){cartOpen=false;render()}};
  const box=h('div',{class:'dr'},h('div',{class:'row',style:'justify-content:space-between'},h('h2',{style:'margin:0'},'Your cart'),h('button',{class:'g',onclick:()=>{cartOpen=false;render()}},'Close')));
  if(omsg)box.append(h('p',{},omsg));
- if(!L.length){if(!omsg)box.append(h('p',{class:'mu'},'Your cart is empty.'));return h('div',{class:'ov',onclick:e=>{if(e.target.classList.contains('ov')){cartOpen=false;render()}}},box)}
+ if(!L.length){if(!omsg)box.append(h('p',{class:'mu'},'Your cart is empty.'));return h('div',{class:'ov',onclick:close},box)}
  L.forEach(({c,p})=>{t+=p.price*c.qty;box.append(h('div',{class:'card',style:'margin:8px 0'},h('b',{},p.name+(c.size?' · '+c.size:'')),h('div',{class:'row'},
   h('button',{class:'g',onclick:()=>{c.qty--;if(c.qty<1)cart=cart.filter(x=>x!==c);render()}},'−'),h('span',{},c.qty),
   h('button',{class:'g',onclick:()=>{if(qtyOf(p.id)<p.qty){c.qty++;render()}else toast('No more in stock')}},'+'),h('span',{style:'margin-left:auto'},money(p.price*c.qty)))))});
  const fi=(k,ph)=>{const i=h('input',{placeholder:ph,value:form[k]});i.oninput=()=>{form[k]=i.value};return i};
- const er=h('div',{class:'mu'},err);
- box.append(h('h2',{style:'margin-top:14px'},'Total: '+money(t)),h('div',{class:'fld'},fi('name','Your name'),fi('phone','Phone number'),fi('address','Delivery address'),er),
-  h('button',{style:'width:100%',onclick:async()=>{if(!form.name.trim()||!form.phone.trim()){er.textContent='Please enter your name and phone.';return}
-   try{await addDoc(collection(db,'orders'),{items:L.map(({c,p})=>({id:p.id,name:p.name,size:c.size||'',qty:c.qty,price:p.price})),total:Math.round(t*100)/100,name:form.name.trim().slice(0,90),phone:form.phone.trim().slice(0,35),address:form.address.trim().slice(0,300),status:'new',created:Date.now()});
-    cart=[];form={name:'',phone:'',address:''};err='';omsg='Order sent! We will contact you soon. (Payment is arranged with the shop, not online.)';render()}catch(e){er.textContent='Could not send the order. Please try again.'}}},'Place order'));
- return h('div',{class:'ov',onclick:e=>{if(e.target.classList.contains('ov')){cartOpen=false;render()}}},box)}
+ const fp=(k,ph)=>{const i=h('input',{placeholder:ph,value:pay[k]});i.oninput=()=>{pay[k]=i.value};return i};
+ const er=h('div',{class:'mu',style:'color:#c33'});
+ box.append(h('h2',{style:'margin-top:14px'},'Total: '+money(t)),h('div',{class:'fld'},fi('name','Your name'),fi('phone','Phone number'),fi('address','Delivery address')));
+ const ms=METHODS();if(!ms.find(x=>x[0]===pay.m))pay.m=ms[0]?ms[0][0]:'';
+ box.append(h('h3',{style:'margin:14px 0 6px'},'Payment method'));
+ if(!ms.length)box.append(h('p',{class:'mu'},'No payment method is set up yet. Please contact the shop.'));
+ box.append(h('div',{class:'row'},ms.map(x=>h('button',{class:'chip'+(pay.m===x[0]?' on':''),onclick:()=>{pay.m=x[0];render()}},x[1]))));
+ const cur=ms.find(x=>x[0]===pay.m);
+ if(cur&&cur[0]!=='cod'){const info=h('div',{class:'card',style:'margin:8px 0'});
+  if(cur[0]==='bank')info.append(h('div',{style:'white-space:pre-wrap'},site.bankInfo));
+  else info.append(h('div',{},'Send ',h('b',{},money(t)),' to ',h('b',{},site[cur[2]]),' (',cur[1],')'),h('button',{class:'g',style:'margin-top:6px',onclick:()=>{try{navigator.clipboard.writeText(site[cur[2]]);toast('Number copied')}catch(e){}}},'Copy number'));
+  if(site.payNote)info.append(h('div',{class:'mu',style:'margin-top:6px'},site.payNote));
+  info.append(h('div',{class:'fld'},h('label',{},cur[0]==='bank'?'Your account / reference':'Your '+cur[1]+' number'),fp('num','01XXXXXXXXX'),h('label',{},'Transaction ID (TrxID)'),fp('trx','e.g. 9H7A5B2C')));box.append(info)}
+ else if(cur)box.append(h('p',{class:'mu'},'Pay in cash when your order arrives.'));
+ box.append(er,h('button',{style:'width:100%;margin-top:8px',onclick:async()=>{
+  if(!form.name.trim()||!form.phone.trim()){er.textContent='Please enter your name and phone.';return}
+  if(!cur){er.textContent='No payment method available yet.';return}
+  if(cur[0]!=='cod'&&(pay.trx.trim().length<5||!pay.num.trim())){er.textContent='Please enter your number and the Transaction ID.';return}
+  try{await addDoc(collection(db,'orders'),{items:L.map(({c,p})=>({id:p.id,name:p.name,size:c.size||'',qty:c.qty,price:p.price})),total:Math.round(t*100)/100,name:form.name.trim().slice(0,90),phone:form.phone.trim().slice(0,35),address:form.address.trim().slice(0,300),status:'new',created:Date.now(),pay:cur[1],trx:cur[0]==='cod'?'':pay.trx.trim().slice(0,35),payNum:cur[0]==='cod'?'':pay.num.trim().slice(0,35)});
+   cart=[];form={name:'',phone:'',address:''};pay={m:'',num:'',trx:''};omsg='Order sent! We will contact you soon.';render()}catch(e){er.textContent='Could not send the order. Please try again.'}}},'Place order'));
+ return h('div',{class:'ov',onclick:close},box)}
 function loginModal(){const box=h('div',{class:'card mb',style:'max-width:340px'});
- if(loginFor==='choose'){box.append(h('b',{},'Staff login'),Object.keys(RN).map(r=>h('button',{class:'g',onclick:()=>{loginFor=r;lmsg='';render()}},RN[r])),h('button',{class:'g',onclick:()=>{loginFor=null;render()}},'Cancel'))}
+ if(loginFor==='choose'){box.append(h('b',{},'Staff login'),...Object.keys(RN).map(r=>h('button',{class:'g',onclick:()=>{loginFor=r;lmsg='';render()}},RN[r])),h('button',{class:'g',onclick:()=>{loginFor=null;render()}},'Cancel'))}
  else{const pw=h('input',{type:'password',placeholder:'Password'});
   const go=async()=>{try{await signInWithEmailAndPassword(auth,RE[loginFor],pw.value);role=loginFor;loginFor=null;lmsg='';openPanel()}catch(e){lmsg='Wrong password';render()}};
   pw.onkeydown=e=>{if(e.key==='Enter')go()};box.append(h('b',{},RN[loginFor]+' login'),pw,h('div',{class:'mu'},lmsg),h('div',{class:'row'},h('button',{onclick:go},'Log in'),h('button',{class:'g',onclick:()=>{loginFor=null;render()}},'Cancel')));setTimeout(()=>pw.focus(),0)}
  return h('div',{class:'ov c'},box)}
 const sl=u=>/^https:\/\//.test(u||'')?u:null;
 function foot(){const c=site.contact||{},f=h('footer',{},h('b',{class:'serif',style:'font-size:20px;color:var(--tx)'},site.name),site.footer?h('div',{},site.footer):null);
+ const ms=METHODS();if(ms.length)f.append(h('div',{},'We accept: '+ms.map(x=>x[1]).join(' · ')));
  const add=(l,v,link)=>{if(v)f.append(h('div',{},l+': ',link?h('a',{href:link},v):v))};
  add('Email',c.email,/^[^\s@<>"']+@[^\s@<>"']+$/.test(c.email||'')?'mailto:'+c.email:null);add('Phone',c.phone,/^[+\d\s()-]+$/.test(c.phone||'')?'tel:'+c.phone.replace(/\s/g,''):null);add('Address',c.address);add('Hours',c.hours);
  const so=h('div',{class:'row',style:'justify-content:center'});
@@ -126,20 +144,23 @@ function panel(m){if(!role){view='shop';return render()}
  const own=role==='owner',st=h('span',{class:'mu'}),say=t=>{st.textContent=' '+t};
  m.append(h('h2',{},RN[role]+' panel'),st);
  if(own||role==='dev'){const c=h('div',{class:'card',style:'margin:10px 0'},h('h3',{style:'margin:0'},'Design'));
-  if(own)c.append(fld('Website name',inp(SD,'name')));
+  if(own)c.append(fld('Website name',inp(SD,'name')),fld('Currency symbol (৳, $ …)',inp(SD,'cur')));
   c.append(fld('Theme',sel(SD,'theme',[['classic','Classic cream'],['noir','Noir (dark luxury)'],['blush','Blush pink'],['forest','Forest green']])),fld('Accent colour (buttons)',inp(SD,'accent','color')),fld('Animations',sel(SD,'anim',[['on','On'],['off','Off']])),fld('Banner text (top bar)',inp(SD,'banner')));
   m.append(c);
   if(own){const t=h('div',{class:'card',style:'margin:10px 0'},h('h3',{style:'margin:0'},'Page texts'));
    t.append(fld('Hero title',inp(SD,'heroTitle')),fld('Hero subtitle',ta(SD,'heroSub')),fld('Hero button',inp(SD,'heroBtn')),fld('Perk 1',inp(SD,'perk1')),fld('Perk 2',inp(SD,'perk2')),fld('Perk 3',inp(SD,'perk3')),fld('About title',inp(SD,'aboutTitle')),fld('About text',ta(SD,'about')),fld('Shipping title',inp(SD,'shipTitle')),fld('Shipping text',ta(SD,'shipping')),fld('Footer text',inp(SD,'footer')));
+   const py=h('div',{class:'card',style:'margin:10px 0'},h('h3',{style:'margin:0'},'Payment methods'),h('p',{class:'mu',style:'margin:4px 0'},'Leave a number empty to hide that method.'));
+   py.append(fld('Cash on delivery',sel(SD,'payCod',[['on','On'],['off','Off']])),fld('bKash number',inp(SD,'bkashNum')),fld('Nagad number',inp(SD,'nagadNum')),fld('Rocket number',inp(SD,'rocketNum')),fld('Upay number',inp(SD,'upayNum')),fld('Bank details (name, account, branch)',ta(SD,'bankInfo')),fld('Payment note shown to customers',ta(SD,'payNote')));
    const ct=h('div',{class:'card',style:'margin:10px 0'},h('h3',{style:'margin:0'},'Contact & social (shown to all customers)'));
-   [['email','Email'],['phone','Phone'],['address','Address'],['hours','Opening hours'],['instagram','Instagram link (https://…)'],['facebook','Facebook link (https://…)'],['whatsapp','WhatsApp number with country code']].forEach(([k,l])=>ct.append(fld(l,inp(SD.contact,k))));m.append(t,ct)}
+   [['email','Email'],['phone','Phone'],['address','Address'],['hours','Opening hours'],['instagram','Instagram link (https://…)'],['facebook','Facebook link (https://…)'],['whatsapp','WhatsApp number with country code']].forEach(([k,l])=>ct.append(fld(l,inp(SD.contact,k))));m.append(t,py,ct)}
   m.append(h('p',{},h('button',{onclick:async()=>{try{
    if(own){const o={};KEYS.forEach(k=>o[k]=SD[k]??'');o.contact=SD.contact||{};await setDoc(doc(db,'site','main'),o,{merge:true})}
-   else await updateDoc(doc(db,'site','main'),{banner:SD.banner||'',accent:SD.accent,theme:SD.theme||'classic',anim:SD.anim||'on'});say('Saved ✓')}catch(e){say(own?'Failed: '+e.code:'Failed (the Owner must save once first)')}}},'Save design & texts')))}
+   else await updateDoc(doc(db,'site','main'),{banner:SD.banner||'',accent:SD.accent,theme:SD.theme||'classic',anim:SD.anim||'on'});say('Saved ✓')}catch(e){say(own?'Failed: '+e.code:'Failed (the Owner must save once first)')}}},'Save design, texts & payments')))}
  if(own||role==='admin'){
   m.append(h('h2',{},'Orders'));const oc=h('div',{style:'display:grid;gap:8px'},h('span',{class:'mu'},'Loading…'));m.append(oc);
   getDocs(collection(db,'orders')).then(s=>{const os=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created||0)-(a.created||0));oc.replaceChildren();if(!os.length)oc.append(h('span',{class:'mu'},'No orders yet.'));
-   os.forEach(o=>oc.append(h('div',{class:'card'},h('b',{},o.name+' · '+o.phone),h('div',{class:'mu'},(o.address||'No address')+' · '+new Date(o.created).toLocaleString()),h('div',{},(o.items||[]).map(i=>i.name+(i.size?' ('+i.size+')':'')+' ×'+i.qty).join(', ')),h('b',{},money(o.total)+(o.status==='done'?' · Done':' · New')),
+   os.forEach(o=>oc.append(h('div',{class:'card'},h('b',{},o.name+' · '+o.phone),h('div',{class:'mu'},(o.address||'No address')+' · '+new Date(o.created).toLocaleString()),h('div',{},(o.items||[]).map(i=>i.name+(i.size?' ('+i.size+')':'')+' ×'+i.qty).join(', ')),
+    h('div',{class:'mu'},'Payment: '+(o.pay||'—')+(o.trx?' · TrxID '+o.trx:'')+(o.payNum?' · from '+o.payNum:'')),h('b',{},money(o.total)+(o.status==='done'?' · Done':' · New')),
     h('div',{class:'row',style:'margin-top:6px'},o.status==='new'?h('button',{onclick:async()=>{try{for(const i of o.items){const p=products.find(x=>x.id===i.id);if(p)await updateDoc(doc(db,'products',i.id),{qty:Math.max(0,p.qty-i.qty)})}await updateDoc(doc(db,'orders',o.id),{status:'done'});setTimeout(openPanel,700)}catch(e){say('Failed: '+e.code)}}},'Done (reduce stock)'):null,h('button',{class:'d',onclick:async()=>{try{await deleteDoc(doc(db,'orders',o.id));setTimeout(openPanel,300)}catch(e){say('Failed: '+e.code)}}},'Delete')))))}).catch(()=>oc.replaceChildren(h('span',{class:'mu'},'Could not load orders (check the rules).')));
   m.append(h('h2',{},'Products'));
   PD.forEach((p,i)=>{const ps=h('span',{class:'mu'},p.img?'Photo set':'');const fi=h('input',{type:'file',accept:'image/*'});
@@ -148,8 +169,7 @@ function panel(m){if(!role){view='shop';return render()}
    if(own)c.append(fld('Photo',h('div',{},fi,ps)));
    c.append(h('div',{class:'row',style:'margin-top:8px'},h('button',{onclick:async()=>{try{await setDoc(doc(db,'products',p.id),{name:p.name||'',price:+p.price||0,old:+p.old||0,qty:parseInt(p.qty)||0,emoji:p.emoji||'',img:p.img||'',cat:(p.cat||'').trim(),sizes:p.sizes||'',desc:p.desc||''});say('Saved ✓')}catch(e){say('Failed: '+e.code)}}},'Save'),
     h('button',{class:'d',onclick:async()=>{try{await deleteDoc(doc(db,'products',p.id));PD.splice(i,1);render()}catch(e){say('Failed: '+e.code)}}},'Delete')));m.append(c)});
-  m.append(h('p',{class:'row'},h('button',{class:'g',onclick:async()=>{try{const n={name:'New item',price:10,old:0,qty:10,emoji:'👚',img:'',cat:'Tops',sizes:'S,M,L,XL',desc:''};const r=await addDoc(collection(db,'products'),n);PD.push({id:r.id,...n});render()}catch(e){say('Failed: '+e.code)}}},'+ Add product'),
-   own&&!PD.length?h('button',{class:'g',onclick:async()=>{try{for(const n of[['Classic Tee',19.99,40,'👕','Tops','S,M,L,XL'],['Slim Jeans',49.9,25,'👖','Bottoms','28,30,32,34'],['Wool Sweater',64,12,'🧶','Tops','S,M,L'],['Summer Dress',39.5,18,'👗','Dresses','S,M,L'],['Rain Jacket',79,9,'🧥','Outerwear','M,L,XL'],['Sneakers',59,30,'👟','Shoes','40,41,42,43']]){const o={name:n[0],price:n[1],old:0,qty:n[2],emoji:n[3],img:'',cat:n[4],sizes:n[5],desc:''};const r=await addDoc(collection(db,'products'),o);PD.push({id:r.id,...o})}render()}catch(e){say('Failed: '+e.code)}}},'Add sample products'):null))}
+  m.append(h('p',{class:'row'},h('button',{class:'g',onclick:async()=>{try{const n={name:'New item',price:1000,old:0,qty:10,emoji:'👚',img:'',cat:'Tops',sizes:'S,M,L,XL',desc:''};const r=await addDoc(collection(db,'products'),n);PD.push({id:r.id,...n});render()}catch(e){say('Failed: '+e.code)}}},'+ Add product')))}
  const np=h('input',{type:'password',placeholder:'New password (6+ characters)'});
  m.append(h('h2',{},'Change my password'),np,h('p',{},h('button',{onclick:async()=>{try{await updatePassword(auth.currentUser,np.value);np.value='';say('Password changed ✓')}catch(e){say(e.code==='auth/requires-recent-login'?'Log out, log in again, then retry':'Failed: '+e.code)}}},'Change password')))}
 </script></body></html>
